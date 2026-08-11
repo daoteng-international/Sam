@@ -577,7 +577,8 @@
             }
 
             // 一般品項
-            const qtyInputs = document.querySelectorAll('.qty-input');
+            // 只掃菜單品項；特選咖啡雖同為 .qty-input，但上方已單獨計算，需排除以免產生空白列
+            const qtyInputs = document.querySelectorAll('.qty-input[data-price]');
             qtyInputs.forEach(function (input) {
                 const q = parseInt(input.value, 10) || 0;
                 if (q > 0) {
