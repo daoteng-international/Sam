@@ -25,13 +25,24 @@ https://armand7951.github.io/sam-the-best/catering-order.html
 ```html
 <iframe
   src="https://armand7951.github.io/sam-the-best/catering-order.html"
-  style="width:100%;height:2400px;border:0;"
+  style="width:100%;height:1400px;border:0;"
   loading="lazy"
   title="道騰 DT 國際 餐飲代訂系統">
 </iframe>
 ```
 
-`height` 依實際內容長度調整；行動裝置若出現內部捲軸，可再加大。
+### 關於高度
+
+實測頁面高度（視窗寬 1280px）：
+
+| 狀態 | 頁面高度 |
+|---|---|
+| 未勾選任何廠商 | 1290 px |
+| 勾選全部 8 家廠商 | 9193 px |
+
+落差達 7 倍，固定高度無法同時滿足兩端。上方採 `1400px`：初始畫面完整不留白，勾選廠商後於 iframe 內部捲動瀏覽菜單。
+
+若要讓 iframe 隨內容自動長高（消除內部捲軸），需在本頁加入 `postMessage` 高度回報，並於 Strikingly 端加入對應的接收 script。
 
 ## 更新方式
 
