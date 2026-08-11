@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>道騰 DT 國際 - 專業餐飲代訂系統</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #1a73e8;
+            --secondary-color: #2c3e50;
+            --accent-color: #e67e22;
+            --coffee-color: #6f4e37;
+            --bg-gradient: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            background: var(--bg-gradient);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .main-header {
+            background: var(--secondary-color);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .content-wrapper { padding: 30px; }
+        .section-box {
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            background: #fff;
+            border: 1px solid #edf2f7;
+        }
+        .section-title {
+            font-size: 18px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            border-bottom: 2px solid #f0f4f8;
+            padding-bottom: 8px;
+        }
+        .section-title::before {
+            content: '';
+            width: 5px;
+            height: 20px;
+            background: var(--primary-color);
+            margin-right: 10px;
+            border-radius: 3px;
+        }
+        .special-item-box {
+            background: #fffdf5;
+            border: 2px dashed #d4a373;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .coffee-info h3 { color: var(--coffee-color); }
+        .grid-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+        .input-group { display: flex; flex-direction: column; }
+        .input-group label {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #666;
+        }
+        .input-group input,
+        .input-group select {
+            padding: 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+        .input-group input:focus { border-color: var(--primary-color); }
+        .vendor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+        }
+        .vendor-card {
+            border: 1px solid #e2e8f0;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.2s;
+        }
+        .vendor-card:hover {
+            background: #f8fbff;
+            border-color: var(--primary-color);
+        }
+        .category-header {
+            background: #f1f5f9;
+            padding: 8px 15px;
+            margin: 20px 0 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #475569;
+            border-left: 4px solid #475569;
+        }
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .item-name {
+            font-weight: 500;
+            font-size: 15px;
+            flex: 1;
+            padding-right: 10px;
+        }
+        .item-price {
+            color: var(--accent-color);
+            font-size: 13px;
+            font-weight: bold;
+            display: block;
+            margin-top: 2px;
+        }
+        .qty-input {
+            width: 80px;
+            padding: 8px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+        #invoice-info-container {
+            margin-top: 15px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            display: none;
+        }
+        .invoice-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 15px;
+        }
+        .btn-group { text-align: center; margin: 40px 0; }
+        .btn {
+            padding: 15px 45px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(26,115,232,0.3);
+        }
+        .btn-primary:hover { background: #1557b0; }
+        #pdf-content {
+            background: white;
+            padding: 40px;
+            display: none;
+            margin: 20px;
+            border: 1px solid #ddd;
+        }
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .result-table th {
+            background: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #333;
+            font-size: 14px;
+        }
+        .result-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+        .floating-actions {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+        }
+        .btn-round {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            border: none;
+            cursor: pointer;
+            color: white;
+            transition: 0.3s;
+        }
+        .btn-round:hover { transform: scale(1.1); }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header class="main-header">
+        <h1>道騰 DT 國際 - 餐飲代訂系統</h1>
+        <p style="font-weight: 300; opacity: 0.8; margin-top: 5px;">Catering Order System</p>
+    </header>
+
+    <div class="content-wrapper">
+        <!-- Step 1 -->
+        <section class="section-box">
+            <h2 class="section-title">Step 1. 填寫活動資訊</h2>
+            <div class="grid-form">
+                <div class="input-group">
+                    <label>活動日期</label>
+                    <input type="date" id="eventDate">
+                </div>
+                <div class="input-group">
+                    <label>活動樓層</label>
+                    <select id="eventFloor">
+                        <option value="20F">20F</option>
+                        <option value="21F">21F</option>
+                        <option value="27F">27F</option>
+                        <option value="28F">28F</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>送達時間</label>
+                    <input type="time" id="deliveryTime" value="11:30">
+                </div>
+                <div class="input-group">
+                    <label>訂購人</label>
+                    <input type="text" id="contactName" placeholder="請輸入姓名">
+                </div>
+                <div class="input-group">
+                    <label>聯繫電話</label>
+                    <input type="tel" id="contactPhone" placeholder="手機或分機">
+                </div>
+            </div>
+        </section>
+
+        <!-- 特選咖啡 -->
+        <div class="special-item-box">
+            <div class="coffee-info">
+                <h3>☕ 特選會議熱咖啡 (強烈推薦)</h3>
+                <p style="font-size: 13px; color: #666;">專業會議必備 (6公升/桶，約30人份)</p>
+            </div>
+            <div style="text-align: right;">
+                <span style="font-weight: bold; color: var(--coffee-color); margin-right: 15px;">$700 / 桶</span>
+                <input type="number" id="specialCoffeeQty" class="qty-input" value="0" min="0" style="width: 80px;">
+            </div>
+        </div>
+
+        <!-- Step 2 廠商 -->
+        <section class="section-box">
+            <h2 class="section-title">Step 2. 選擇廠商 (可複選)</h2>
+            <div class="vendor-grid" id="vendorGrid">
+                <label class="vendor-card"><input type="checkbox" name="vendor" value="A"> <span>廠商A (精緻台日式)</span></label>
+                <label class="vendor-card"><input type="checkbox" name="vendor" value="B"> <span>廠商B (南洋泰式)</span></label>
+                <label class="vendor-card"><input type="checkbox" name="vendor" value="C"> <span>廠商C (風味港式)</span></label>
+                <label class="vendor-card"><input type="checkbox" name="vendor" value="D"> <span>廠商D (經典日式)</span></label>
+                <label class="vendor-card"><input type="checkbox" name="vendor" value="E"> <span>廠商E (古早台式/ESG)</span></label>
+                <label class="vendor-card"><input type="checkbox" name="vendor" value="F"> <span>廠商F (茶點點心)</span></label>
+                <label class="vendor-card"><input type="checkbox" name="vendor" value="G"> <span>廠商G (沁涼飲品)</span></label>
+                <label class="vendor-card"><input type="checkbox" name="vendor" value="H"> <span style="color: #1a73e8; font-weight:bold;">廠商H (杯裝手搖飲)</span></label>
+            </div>
+        </section>
+
+        <!-- Step 3 菜單 -->
+        <section class="section-box" id="menu-section" style="display:none;">
+            <h2 class="section-title">Step 3. 挑選餐點品項</h2>
+            <div id="dynamic-menu-container"></div>
+        </section>
+
+        <!-- Step 4 發票 -->
+        <section class="section-box">
+            <h2 class="section-title">Step 4. 發票與稅金</h2>
+            <div style="display: flex; gap: 40px; padding: 10px; flex-wrap: wrap;">
+                <label style="cursor: pointer;"><input type="radio" name="invoice" value="0" checked> 不需要發票</label>
+                <label style="cursor: pointer;"><input type="radio" name="invoice" value="0.05"> 需要發票 (稅金 5%)</label>
+            </div>
+            <div id="invoice-info-container">
+                <div class="invoice-grid">
+                    <div class="input-group">
+                        <label>公司抬頭</label>
+                        <input type="text" id="companyName" placeholder="請輸入完整公司抬頭">
+                    </div>
+                    <div class="input-group">
+                        <label>統一編號</label>
+                        <input type="text" id="taxId" placeholder="請輸入 8 碼統編" maxlength="8">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="btn-group">
+            <button class="btn btn-primary" id="btnGenerate">📊 產生預覽明細與 PDF</button>
+        </div>
+    </div>
+
+    <!-- PDF 預覽區 -->
+    <div id="pdf-content">
+        <div style="text-align: center; border-bottom: 2px solid #2c3e50; padding-bottom: 15px; margin-bottom: 25px;">
+            <h2 style="font-size: 24px; color: #2c3e50;">道騰 DT 國際 - 餐飲代訂確認單</h2>
+            <p style="font-size: 12px; color: #7f8c8d; margin-top: 5px;">道騰國際共享平台 DAO TENG INTERNATIONAL CATERING ORDER</p>
+        </div>
+        <div id="pdf-info" style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; font-size: 14px; padding: 15px; background: #f9f9f9; border-radius: 8px;"></div>
+        <table class="result-table">
+            <thead>
+                <tr>
+                    <th style="width: 20%;">廠商</th>
+                    <th style="width: 45%;">品項規格</th>
+                    <th style="width: 10%;">單價</th>
+                    <th style="width: 10%;">數量</th>
+                    <th style="width: 15%;">小計</th>
+                </tr>
+            </thead>
+            <tbody id="pdf-table-body"></tbody>
+        </table>
+        <div style="text-align: right; margin-top: 25px; padding: 20px; background: #f8f9fa; border-radius: 8px; border: 1px solid #eee;">
+            <p style="font-size: 14px; color: #666;">餐點小計：<span id="pdf-subtotal"></span></p>
+            <p style="font-size: 14px; color: #666;">代訂服務費 (10%)：<span id="pdf-service"></span></p>
+            <p id="pdf-tax-row" style="font-size: 14px; color: #666;">營業稅 (5%)：<span id="pdf-tax"></span></p>
+            <h2 style="color: #1a73e8; margin-top: 12px; font-size: 22px;">應付總金額：<span id="pdf-total"></span></h2>
+        </div>
+        <div style="margin-top: 30px; font-size: 11px; color: #95a5a6; border-top: 1px solid #eee; padding-top: 10px;">
+            * 請確認明細後下載 PDF 傳送予櫃檯秘書。20份以上提供配送服務。請提前一周訂購。
+        </div>
+    </div>
+</div>
+
+<div class="floating-actions" id="floating-btns">
+    <button class="btn-round" style="background:#1a73e8" id="btnDownload" title="下載訂購 PDF">📥</button>
+    <button class="btn-round" style="background:#28a745" id="btnCopy" title="複製文字明細">📋</button>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    // ====================== 資料區 ======================
+    const vendors = {
+        A: { name: "廠商A - 精緻日式/台式", items: [
+            { name: "糖醋雞柳便當", price: 100 }, { name: "無骨厚片雞排便當", price: 110 },
+            { name: "日式鯖魚便當", price: 100 }, { name: "雞腿便當", price: 110 },
+            { name: "雞排＆豬排雙拼便當", price: 120 }, { name: "排骨便當", price: 110 },
+            { name: "滷排骨便當", price: 100 }
+        ]},
+        B: { name: "廠商B - 南洋泰式便當", items: [
+            { name: "XO雞腿飯", price: 100 }, { name: "蔥油雞腿飯", price: 100 },
+            { name: "豆乳雞腿飯", price: 100 }, { name: "泰式雞腿飯", price: 100 },
+            { name: "椒麻雞腿飯", price: 100 }, { name: "泰皇雞腿飯", price: 100 },
+            { name: "唐揚雞腿飯", price: 100 }, { name: "素食便當", price: 100 }
+        ]},
+        C: { name: "廠商C - 風味港式便當", items: [
+            { name: "三寶飯", price: 110 }, { name: "叉燒飯", price: 110 },
+            { name: "油雞飯", price: 110 }, { name: "燒鴨飯", price: 110 },
+            { name: "鮮魚便當", price: 110 }, { name: "素食便當", price: 110 }
+        ]},
+        D: { name: "廠商D - 經典日式便當", items: [
+            { name: "日式燒肉便當", price: 120 }, { name: "手作日式豬排便當", price: 120 },
+            { name: "無骨雞腿便當", price: 120 }, { name: "海老咖哩便當", price: 120 },
+            { name: "豬排咖哩便當", price: 120 }
+        ]},
+        E: { name: "廠商E - 古早台式 (ESG 鐵盒)", items: [
+            { name: "無骨雞排便當", price: 100 }, { name: "滷雞排便當", price: 100 },
+            { name: "古早味排骨便當", price: 100 }, { name: "蜜汁烤雞腿 (20份起)", price: 100 },
+            { name: "日式豬排 (20份起)", price: 100 }, { name: "酥炸肉排 (20份起)", price: 100 },
+            { name: "非一次性餐具", price: 8 }
+        ]},
+        F: {
+            name: "廠商F - 茶點點心 ($550/盤)",
+            categories: {
+                "鹹點類": [
+                    {n: "丹麥培根鳳梨(40個)", p: 550}, {n: "起酥香腸捲(40個)", p: 550},
+                    {n: "墨西哥雞肉捲(30個)", p: 550}, {n: "義式玉米燒(28個)", p: 550},
+                    {n: "鮪魚起司三明治(48個)", p: 550}, {n: "全麥蔬食三明治(28個)", p: 550},
+                    {n: "總匯三明治(28個)", p: 550}, {n: "法式比薩-葷(30個)", p: 550},
+                    {n: "法式比薩-素(30個)", p: 550}, {n: "鮪魚派(28個)", p: 550}
+                ],
+                "甜點類": [
+                    {n: "布丁水果塔(35個)", p: 550}, {n: "原味小蛋塔(35個)", p: 550},
+                    {n: "蔓越莓小蛋塔(35個)", p: 550}, {n: "椰子塔(35個)", p: 550},
+                    {n: "什錦水果塔(35個)", p: 550}, {n: "日式麻糬(30個)", p: 550},
+                    {n: "日式泡芙(32個)", p: 550}, {n: "蔓越莓泡芙(28個)", p: 550},
+                    {n: "乳酪一口酥(35個)", p: 550}, {n: "手工餅乾(35包)", p: 550}
+                ],
+                "蛋糕類": [
+                    {n: "黑森林蛋糕(32個)", p: 550}, {n: "乳酪蛋糕(32個)", p: 550},
+                    {n: "桂圓蛋糕(35個)", p: 550}, {n: "檸檬蛋糕(35個)", p: 550},
+                    {n: "提拉米蘇(32個)", p: 550}, {n: "布丁蛋糕(40個)", p: 550}
+                ]
+            }
+        },
+        G: { name: "廠商G - 沁涼飲品 (5,000cc)", items: [
+            { name: "復刻紅茶 (30人份)", price: 600 }, { name: "便當紅茶 (30人份)", price: 600 },
+            { name: "熟成錫蘭 (30人份)", price: 600 }, { name: "雲清烏龍 (30人份)", price: 600 },
+            { name: "冬瓜青茶 (30人份)", price: 800 }, { name: "玉堂春四季 (30人份)", price: 800 },
+            { name: "茉香綠茶 (30人份)", price: 800 }, { name: "冬瓜茶 (30人份)", price: 800 },
+            { name: "復刻仙草茶 (30人份)", price: 800 }, { name: "便當紅茶厚奶 (30人份)", price: 1100 },
+            { name: "熟成錫蘭厚奶 (30人份)", price: 1100 }, { name: "雲青烏龍厚奶 (30人份)", price: 1100 },
+            { name: "鮮奶茶 (冷) (30人份)", price: 1100 }, { name: "鮮奶茶 (熱) (30人份)", price: 1100 },
+            { name: "鮮奶綠茶 (冷) (30人份)", price: 1100 }, { name: "鮮奶綠茶 (熱) (30人份)", price: 1100 }
+        ]},
+        H: {
+            name: "廠商H - 杯裝手搖飲 (大杯680ml)",
+            note: "⚠️ 提醒：最低訂購量15杯。每週三至日需提前3個工作日訂購；如預訂週一、週二則需提前一週(7天)訂購。",
+            categories: {
+                "一品好茶系列": [
+                    {n: "高山金萱", p: 35}, {n: "茉莉綠茶", p: 30}, {n: "錫蘭紅茶", p: 30},
+                    {n: "蜜香紅茶", p: 35}, {n: "四季春青茶", p: 30}, {n: "烏龍綠", p: 30},
+                    {n: "桂花烏龍蜜", p: 45}, {n: "桂花烏龍", p: 35}, {n: "蜜桃烏龍", p: 45},
+                    {n: "蜜桃紅茶", p: 45}, {n: "冬瓜青", p: 35}
+                ],
+                "無咖啡因系列": [
+                    {n: "洛神花茶", p: 40}, {n: "冬瓜洛神", p: 40}, {n: "冬瓜茶", p: 30},
+                    {n: "冬瓜檸檬", p: 45}, {n: "冬瓜鮮奶", p: 50}
+                ],
+                "濃郁奶香系列": [
+                    {n: "蜜香奶茶", p: 50}, {n: "烏龍奶茶", p: 50}, {n: "布丁奶茶", p: 60},
+                    {n: "黑糖奶茶", p: 55}
+                ]
+            }
+        }
+    };
+
+    // ====================== 狀態 ======================
+    let lastOrder = null;
+    let isInitialized = false;
+
+    // ====================== 工具函式 ======================
+    function $(id) {
+        return document.getElementById(id);
+    }
+
+    function createItemEl(vId, vName, name, price) {
+        const div = document.createElement('div');
+        div.className = 'menu-item';
+        div.innerHTML =
+            '<div class="item-name">' + name +
+            '<span class="item-price">$' + price + '</span></div>' +
+            '<input type="number" class="qty-input" ' +
+            'data-vendor-id="' + vId + '" ' +
+            'data-vendor="' + vName + '" ' +
+            'data-name="' + name + '" ' +
+            'data-price="' + price + '" ' +
+            'value="0" min="0">';
+        return div;
+    }
+
+    function renderMenu(selectedIds) {
+        const cont = $('dynamic-menu-container');
+        const sect = $('menu-section');
+        if (!cont || !sect) return;
+
+        cont.innerHTML = '';
+        if (selectedIds.length === 0) {
+            sect.style.display = 'none';
+            return;
+        }
+        sect.style.display = 'block';
+
+        const fragment = document.createDocumentFragment();
+
+        selectedIds.forEach(function (id) {
+            const v = vendors[id];
+            if (!v) return;
+
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = '<h3 style="margin:25px 0 10px; color:#2c3e50; border-left:5px solid #1a73e8; padding-left:12px;">📍 ' + v.name + '</h3>';
+
+            if (v.note) {
+                wrapper.innerHTML += '<div style="font-size:13px; color:#d35400; background:#fdf2e9; padding:10px; border-radius:6px; margin-bottom:15px; font-weight:bold;">' + v.note + '</div>';
+            }
+
+            if (id === 'F' || id === 'H') {
+                Object.keys(v.categories).forEach(function (cat) {
+                    const header = document.createElement('div');
+                    header.className = 'category-header';
+                    header.textContent = cat;
+                    wrapper.appendChild(header);
+
+                    v.categories[cat].forEach(function (item) {
+                        wrapper.appendChild(createItemEl(id, v.name, item.n, item.p));
+                    });
+                });
+            } else {
+                v.items.forEach(function (item) {
+                    wrapper.appendChild(createItemEl(id, v.name, item.name, item.price));
+                });
+            }
+            fragment.appendChild(wrapper);
+        });
+
+        cont.appendChild(fragment);
+    }
+
+    // ====================== 核心邏輯 ======================
+    function generateOrder() {
+        try {
+            const dateEl = $('eventDate');
+            const floorEl = $('eventFloor');
+            const timeEl = $('deliveryTime');
+            const nameEl = $('contactName');
+            const phoneEl = $('contactPhone');
+            const companyEl = $('companyName');
+            const taxIdEl = $('taxId');
+
+            const info = {
+                date: dateEl ? dateEl.value : '',
+                floor: floorEl ? floorEl.value : '',
+                time: timeEl ? timeEl.value : '',
+                name: nameEl ? nameEl.value.trim() : '',
+                phone: phoneEl ? phoneEl.value.trim() : '',
+                isTax: false,
+                company: companyEl ? companyEl.value.trim() : '',
+                taxId: taxIdEl ? taxIdEl.value.trim() : ''
+            };
+
+            const invoiceChecked = document.querySelector('input[name="invoice"]:checked');
+            if (invoiceChecked) {
+                info.isTax = (invoiceChecked.value === '0.05');
+            }
+
+            if (!info.date || !info.name) {
+                alert('請填寫完整日期與訂購人！');
+                return;
+            }
+            if (info.isTax && (!info.company || !info.taxId)) {
+                alert('需要發票請填寫抬頭與統編！');
+                return;
+            }
+
+            const items = [];
+            let subtotal = 0;
+            let vendorHQty = 0;
+
+            // 特選咖啡
+            const coffeeEl = $('specialCoffeeQty');
+            const coffeeQty = coffeeEl ? (parseInt(coffeeEl.value, 10) || 0) : 0;
+            if (coffeeQty > 0) {
+                const cost = coffeeQty * 700;
+                subtotal += cost;
+                items.push({ v: '道騰特選', n: '特選熱咖啡 (6L)', p: 700, q: coffeeQty, t: cost });
+            }
+
+            // 一般品項
+            const qtyInputs = document.querySelectorAll('.qty-input');
+            qtyInputs.forEach(function (input) {
+                const q = parseInt(input.value, 10) || 0;
+                if (q > 0) {
+                    const p = parseInt(input.getAttribute('data-price'), 10) || 0;
+                    const vId = input.getAttribute('data-vendor-id') || '';
+                    const t = p * q;
+                    subtotal += t;
+                    items.push({
+                        v: (input.getAttribute('data-vendor') || '').split(' - ')[0],
+                        n: input.getAttribute('data-name') || '',
+                        p: p,
+                        q: q,
+                        t: t
+                    });
+                    if (vId === 'H') vendorHQty += q;
+                }
+            });
+
+            if (items.length === 0) {
+                alert('請選擇至少一個餐點品項！');
+                return;
+            }
+
+            // 廠商 H 規則
+            if (vendorHQty > 0) {
+                if (vendorHQty < 15) {
+                    alert('⚠️ 廠商H (杯裝手搖飲) 最低訂購量需達 15 杯！\n目前您僅選擇了 ' + vendorHQty + ' 杯，請調整數量。');
+                    return;
+                }
+
+                const eventDate = new Date(info.date);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                eventDate.setHours(0, 0, 0, 0);
+
+                const diffDays = Math.ceil((eventDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+                const dayOfWeek = eventDate.getDay(); // 0=日, 1=一 ...
+
+                if (diffDays < 0) {
+                    alert('⚠️ 活動日期無效，不能選擇過去的時間！');
+                    return;
+                }
+
+                if (dayOfWeek === 1 || dayOfWeek === 2) {
+                    if (diffDays < 7) {
+                        alert('🚫 廠商H 訂購失敗：\n若送達日為週一或週二，需提前至少 7 天訂購！\n您選擇的日期距離今天僅剩 ' + diffDays + ' 天。');
+                        return;
+                    }
+                } else {
+                    if (diffDays < 3) {
+                        alert('🚫 廠商H 訂購失敗：\n若送達日為週三至週日，需提前至少 3 天訂購！\n您選擇的日期距離今天僅剩 ' + diffDays + ' 天。');
+                        return;
+                    }
+                }
+            }
+
+            // 費用計算
+            const serviceFee = Math.round(subtotal * 0.1);
+            const amountWithService = subtotal + serviceFee;
+            const taxFee = info.isTax ? Math.round(amountWithService * 0.05) : 0;
+            const grandTotal = subtotal + serviceFee + taxFee;
+
+            // 填充預覽
+            const invoiceHtml = info.isTax
+                ? '<div style="grid-column: span 2; padding: 10px; background: #fff; border: 1px solid #ddd; border-radius: 6px; margin-top: 5px;"><strong>發票資訊：</strong> ' + info.company + ' (' + info.taxId + ')</div>'
+                : '';
+
+            const pdfInfo = $('pdf-info');
+            if (pdfInfo) {
+                pdfInfo.innerHTML =
+                    '<div><strong>活動日期：</strong> ' + info.date + '</div>' +
+                    '<div><strong>活動樓層：</strong> ' + info.floor + '</div>' +
+                    '<div><strong>送達時間：</strong> ' + info.time + '</div>' +
+                    '<div><strong>訂購人：</strong> ' + info.name + ' (' + info.phone + ')</div>' +
+                    invoiceHtml;
+            }
+
+            const tbody = $('pdf-table-body');
+            if (tbody) {
+                tbody.innerHTML = '';
+                items.forEach(function (row) {
+                    tbody.innerHTML += '<tr><td>' + row.v + '</td><td>' + row.n + '</td><td>$' + row.p + '</td><td>' + row.q + '</td><td>$' + row.t + '</td></tr>';
+                });
+            }
+
+            const subtotalEl = $('pdf-subtotal');
+            const serviceEl = $('pdf-service');
+            const taxEl = $('pdf-tax');
+            const totalEl = $('pdf-total');
+            const taxRow = $('pdf-tax-row');
+
+            if (subtotalEl) subtotalEl.textContent = '$' + subtotal.toLocaleString();
+            if (serviceEl) serviceEl.textContent = '$' + serviceFee.toLocaleString();
+            if (taxEl) taxEl.textContent = '$' + taxFee.toLocaleString();
+            if (totalEl) totalEl.textContent = '$' + grandTotal.toLocaleString();
+            if (taxRow) taxRow.style.display = info.isTax ? 'block' : 'none';
+
+            const pdfContent = $('pdf-content');
+            const floatingBtns = $('floating-btns');
+            if (pdfContent) {
+                pdfContent.style.display = 'block';
+                pdfContent.scrollIntoView({ behavior: 'smooth' });
+            }
+            if (floatingBtns) floatingBtns.style.display = 'flex';
+
+            lastOrder = { info: info, items: items, grandTotal: grandTotal };
+
+        } catch (err) {
+            console.error('generateOrder error:', err);
+            alert('產生訂單時發生錯誤，請重新整理頁面再試一次。');
+        }
+    }
+
+    function downloadPDF() {
+        const el = $('pdf-content');
+        if (!el) return;
+
+        if (typeof html2pdf === 'undefined') {
+            alert('PDF 功能載入中，請稍後再試');
+            return;
+        }
+
+        const nameEl = $('contactName');
+        const fileName = '道騰訂購單_' + (nameEl && nameEl.value ? nameEl.value : '未命名') + '.pdf';
+
+        const opt = {
+            margin: 10,
+            filename: fileName,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2 },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+
+        html2pdf().from(el).set(opt).save();
+    }
+
+    function copyToClipboard() {
+        if (!lastOrder) {
+            alert('請先產生訂單明細');
+            return;
+        }
+
+        let txt = '🍱 道騰餐飲訂購明細\n';
+        txt += '日期：' + lastOrder.info.date + ' (' + lastOrder.info.floor + ')\n';
+        txt += '訂購人：' + lastOrder.info.name + '\n';
+        if (lastOrder.info.isTax) {
+            txt += '發票：' + lastOrder.info.company + ' (' + lastOrder.info.taxId + ')\n';
+        }
+        txt += '\n';
+
+        lastOrder.items.forEach(function (item) {
+            txt += '• ' + item.n + ' x ' + item.q + '\n';
+        });
+
+        txt += '\n💰 總計金額：$' + lastOrder.grandTotal.toLocaleString() + '\n';
+        txt += '----------------\n請秘書協助訂購，謝謝！';
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+                alert('明細已複製到剪貼簿！');
+            }).catch(function () {
+                alert('複製失敗，請手動選取文字');
+            });
+        } else {
+            alert('此瀏覽器不支援自動複製，請手動選取文字');
+        }
+    }
+
+    // ====================== 初始化 ======================
+    function init() {
+        if (isInitialized) return;
+        isInitialized = true;
+
+        // 發票顯示切換
+        document.querySelectorAll('input[name="invoice"]').forEach(function (radio) {
+            radio.addEventListener('change', function (e) {
+                const box = $('invoice-info-container');
+                if (box) {
+                    box.style.display = (e.target.value === '0.05') ? 'block' : 'none';
+                }
+            });
+        });
+
+        // 廠商勾選
+        document.querySelectorAll('input[name="vendor"]').forEach(function (checkbox) {
+            checkbox.addEventListener('change', function () {
+                const selected = [];
+                document.querySelectorAll('input[name="vendor"]:checked').forEach(function (cb) {
+                    selected.push(cb.value);
+                });
+                renderMenu(selected);
+            });
+        });
+
+        // 按鈕事件
+        const btnGenerate = $('btnGenerate');
+        if (btnGenerate) btnGenerate.addEventListener('click', generateOrder);
+
+        const btnDownload = $('btnDownload');
+        if (btnDownload) btnDownload.addEventListener('click', downloadPDF);
+
+        const btnCopy = $('btnCopy');
+        if (btnCopy) btnCopy.addEventListener('click', copyToClipboard);
+    }
+
+    // 確保 DOM 完成後才初始化
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>
+</body>
+</html>
