@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DT Space VIP 活動場地試算預約</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #f1f5f9; }
+</style>
+<style>
+#dt-vip-calc {
+    --primary: #1e40af;
+    --primary-light: #3b82f6;
+    --accent: #0ea5e9;
+    --gold: #d69e2e;
+    --gold-bg: #fffbeb;
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 24px 16px 40px;
+    width: 100%;
+    box-sizing: border-box;
+}
+#dt-vip-calc * { box-sizing: border-box; margin: 0; padding: 0; }
+#dt-vip-calc .vip-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+#dt-vip-calc .vip-hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #2563eb 100%);
+    color: #fff;
+    padding: 32px 28px 28px;
+    text-align: center;
+}
+#dt-vip-calc .vip-hero h2 {
+    font-size: clamp(1.35rem, 4vw, 1.75rem);
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+}
+#dt-vip-calc .vip-pitch {
+    display: inline-block;
+    margin-top: 12px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+#dt-vip-calc .vip-body { padding: 28px 24px 32px; }
+@media (min-width: 640px) {
+    #dt-vip-calc .vip-body { padding: 32px 36px 40px; }
+}
+#dt-vip-calc .sec {
+    margin-bottom: 28px;
+}
+#dt-vip-calc .sec-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #dbeafe;
+}
+#dt-vip-calc .sec-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+#dt-vip-calc label.field {
+    display: block;
+    margin-bottom: 14px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--text);
+}
+#dt-vip-calc .field-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+#dt-vip-calc input[type="date"],
+#dt-vip-calc input[type="number"],
+#dt-vip-calc select {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 14px;
+    font-size: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+#dt-vip-calc input:focus,
+#dt-vip-calc select:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+#dt-vip-calc .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+@media (max-width: 560px) {
+    #dt-vip-calc .grid-2 { grid-template-columns: 1fr; }
+}
+#dt-vip-calc .equip-box {
+    display: none;
+    margin-top: 12px;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border-left: 4px solid #64748b;
+    border-radius: 0 12px 12px 0;
+    font-size: 0.9rem;
+    color: #475569;
+}
+#dt-vip-calc .equip-box strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #334155;
+}
+#dt-vip-calc .note-pill {
+    display: inline-block;
+    margin-top: 6px;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+#dt-vip-calc #upsell-message {
+    display: none;
+    margin: 16px 0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+#dt-vip-calc .vip-box {
+    display: none;
+    background: linear-gradient(180deg, #fffbeb 0%, #fff 100%);
+    border: 2px solid #f59e0b;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 16px 0 8px;
+    animation: dtVipFade 0.4s ease;
+}
+@keyframes dtVipFade {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+#dt-vip-calc .vip-box h4 {
+    color: #b45309;
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+#dt-vip-calc .vip-quota {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    margin-bottom: 12px;
+    border: 1px dashed #f59e0b;
+}
+#dt-vip-calc .vip-hint {
+    font-size: 0.88rem;
+    color: #78716c;
+    margin-bottom: 14px;
+}
+#dt-vip-calc .vip-sub {
+    font-size: 0.95rem;
+    color: #78350f;
+    font-weight: 800;
+    margin: 18px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #fcd34d;
+}
+#dt-vip-calc .format-box {
+    background: #fff7ed;
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #fed7aa;
+    font-size: 0.9rem;
+}
+#dt-vip-calc .item-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.7);
+}
+#dt-vip-calc .item-row label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 160px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+#dt-vip-calc .addon-qty,
+#dt-vip-calc .drink-qty {
+    display: none;
+    width: 110px !important;
+    max-width: 110px;
+    padding: 6px 10px !important;
+    font-size: 14px !important;
+    height: 36px;
+    border-radius: 8px !important;
+    border: 1.5px solid #fecaca !important;
+    background: #fff5f5 !important;
+}
+#dt-vip-calc .drink-qty {
+    border-color: #bfdbfe !important;
+    background: #eff6ff !important;
+}
+#dt-vip-calc .check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+#dt-vip-calc .check-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: 500;
+    font-size: 0.92rem;
+}
+#dt-vip-calc .check-row:hover { border-color: #93c5fd; background: #f0f9ff; }
+#dt-vip-calc .check-row input { width: 18px; height: 18px; accent-color: var(--primary-light); flex-shrink: 0; }
+#dt-vip-calc .disc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+@media (max-width: 520px) {
+    #dt-vip-calc .disc-grid { grid-template-columns: 1fr; }
+}
+#dt-vip-calc .tax-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+#dt-vip-calc .tax-row label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+#dt-vip-calc .calc-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 16px 20px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+    transition: 0.25s;
+    font-family: inherit;
+}
+#dt-vip-calc .calc-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.45);
+}
+#dt-vip-calc .summary-box {
+    display: none;
+    margin-top: 28px;
+    padding: 24px;
+    background: #fff;
+    border: 2px solid #bfdbfe;
+    border-radius: 16px;
+    animation: dtVipFade 0.4s ease;
+}
+#dt-vip-calc .summary-box h3 {
+    color: var(--primary);
+    font-size: 1.15rem;
+    margin-bottom: 14px;
+}
+#dt-vip-calc #summary {
+    line-height: 1.9;
+    font-size: 0.95rem;
+    color: #334155;
+}
+#dt-vip-calc .total-amount {
+    margin-top: 18px;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: #fff;
+    font-weight: 800;
+    font-size: clamp(1.15rem, 3vw, 1.35rem);
+    padding: 16px;
+    text-align: center;
+    border-radius: 12px;
+}
+#dt-vip-calc .msg-title {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    color: #0f172a;
+    font-size: 1rem;
+    font-weight: 800;
+}
+#dt-vip-calc .msg-hint {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: 6px 0 10px;
+}
+#dt-vip-calc textarea {
+    width: 100%;
+    min-height: 220px;
+    padding: 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+    background: #f8fafc;
+    font-family: inherit;
+    color: var(--text);
+}
+#dt-vip-calc .copy-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #059669, #047857);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s;
+}
+#dt-vip-calc .copy-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+</style>
+</head>
+<body>
+<div id="dt-vip-calc">
+<div class="vip-wrap">
+    <div class="vip-hero">
+        <h2>DT Space VIP 活動場地試算預約</h2>
+        <div class="vip-pitch">VIP 尊榮企劃：預訂指定會議室達標，即招待【街趣 BLOCK&】手作點心與精選茶飲</div>
+    </div>
+
+    <div class="vip-body">
+        <div class="sec">
+            <div class="sec-title"><span class="sec-num">1</span>選擇活動資訊</div>
+            <div class="grid-2">
+                <label class="field">
+                    <span class="field-label">預計日期</span>
+                    <input type="date" id="bookDate">
+                </label>
+                <label class="field">
+                    <span class="field-label">預計人數</span>
+                    <input type="number" id="attendees" min="1" value="20">
+                </label>
+            </div>
+            <div class="grid-2">
+                <label class="field">
+                    <span class="field-label">平日 / 假日</span>
+                    <select id="dayType">
+                        <option value="weekday">平日</option>
+                        <option value="holiday">假日</option>
+                    </select>
+                </label>
+                <label class="field">
+                    <span class="field-label">可選擇場地</span>
+                    <select id="venueSelect"></select>
+                </label>
+            </div>
+            <div class="equip-box" id="equipmentBox">
+                <strong>場地設備資訊</strong>
+                <p id="equipmentDetails"></p>
+            </div>
+            <label class="field" style="margin-top:14px;">
+                <span class="field-label">租借時數（含進退場）</span>
+                <input type="number" id="hours" min="1" placeholder="請輸入時數">
+            </label>
+            <span class="note-pill">包含進退場時間</span>
+
+            <div id="upsell-message"></div>
+
+            <div class="vip-box" id="vipSection">
+                <h4>恭喜解鎖 VIP 招待：街趣 BLOCK&</h4>
+                <div class="vip-quota" id="vipQuotaNotice"></div>
+                <p class="vip-hint">請為與會嘉賓挑選喜愛的餐點，將於會議中場送達。</p>
+
+                <div class="vip-sub">達人手作甜點（至多選 3 款）</div>
+                <div id="dessert-group">
+                    <div class="item-row dessert-item">
+                        <label><input type="checkbox" class="dessert-cb" value="天使之鈴迷你可麗露"> 天使之鈴迷你可麗露</label>
+                        <input type="number" class="addon-qty dessert-addon-qty" min="0" placeholder="加購 (+&#36;10)">
+                    </div>
+                    <div class="item-row dessert-item">
+                        <label><input type="checkbox" class="dessert-cb" value="經典生巧克力塔"> 經典生巧克力塔</label>
+                        <input type="number" class="addon-qty dessert-addon-qty" min="0" placeholder="加購 (+&#36;10)">
+                    </div>
+                    <div class="item-row dessert-item">
+                        <label><input type="checkbox" class="dessert-cb" value="達人手做檸檬磅蛋糕"> 達人手做檸檬磅蛋糕</label>
+                        <input type="number" class="addon-qty dessert-addon-qty" min="0" placeholder="加購 (+&#36;10)">
+                    </div>
+                    <div class="item-row dessert-item">
+                        <label><input type="checkbox" class="dessert-cb" value="奶油曲奇餅乾"> 奶油曲奇餅乾</label>
+                        <input type="number" class="addon-qty dessert-addon-qty" min="0" placeholder="加購 (+&#36;10)">
+                    </div>
+                    <div class="item-row dessert-item">
+                        <label><input type="checkbox" class="dessert-cb" value="法式蘋果杯子蛋糕"> 法式蘋果杯子蛋糕</label>
+                        <input type="number" class="addon-qty dessert-addon-qty" min="0" placeholder="加購 (+&#36;10)">
+                    </div>
+                    <div class="item-row dessert-item">
+                        <label><input type="checkbox" class="dessert-cb" value="乳酪一口酥"> 乳酪一口酥</label>
+                        <input type="number" class="addon-qty dessert-addon-qty" min="0" placeholder="加購 (+&#36;10)">
+                    </div>
+                </div>
+
+                <div id="drinksSection" style="display:none;">
+                    <div class="vip-sub">精選茶飲（固定 1 分糖、微冰）</div>
+                    <div class="format-box">
+                        <strong style="color:#92400e; margin-right:10px;">供應方式：</strong>
+                        <label style="margin-right:14px; cursor:pointer;"><input type="radio" name="drinkFormat" value="杯裝" checked> 杯裝（至多 3 款）</label>
+                        <label style="cursor:pointer;"><input type="radio" name="drinkFormat" value="桶裝"> 桶裝自助（至多 2 款）</label>
+                    </div>
+                    <div id="drink-group">
+                        <div class="item-row drink-item">
+                            <label><input type="checkbox" class="drink-cb" value="高山金萱"> 高山金萱</label>
+                            <input type="number" class="drink-qty" min="1" placeholder="招待杯數">
+                            <input type="number" class="addon-qty drink-addon-qty" min="0" placeholder="加購 (+&#36;30)">
+                        </div>
+                        <div class="item-row drink-item">
+                            <label><input type="checkbox" class="drink-cb" value="茉莉綠茶"> 茉莉綠茶</label>
+                            <input type="number" class="drink-qty" min="1" placeholder="招待杯數">
+                            <input type="number" class="addon-qty drink-addon-qty" min="0" placeholder="加購 (+&#36;30)">
+                        </div>
+                        <div class="item-row drink-item">
+                            <label><input type="checkbox" class="drink-cb" value="錫蘭紅茶"> 錫蘭紅茶</label>
+                            <input type="number" class="drink-qty" min="1" placeholder="招待杯數">
+                            <input type="number" class="addon-qty drink-addon-qty" min="0" placeholder="加購 (+&#36;30)">
+                        </div>
+                        <div class="item-row drink-item">
+                            <label><input type="checkbox" class="drink-cb" value="蜜香紅茶"> 蜜香紅茶</label>
+                            <input type="number" class="drink-qty" min="1" placeholder="招待杯數">
+                            <input type="number" class="addon-qty drink-addon-qty" min="0" placeholder="加購 (+&#36;30)">
+                        </div>
+                        <div class="item-row drink-item">
+                            <label><input type="checkbox" class="drink-cb" value="四季春青茶"> 四季春青茶</label>
+                            <input type="number" class="drink-qty" min="1" placeholder="招待杯數">
+                            <input type="number" class="addon-qty drink-addon-qty" min="0" placeholder="加購 (+&#36;30)">
+                        </div>
+                        <div class="item-row drink-item">
+                            <label><input type="checkbox" class="drink-cb" value="烏龍綠"> 烏龍綠</label>
+                            <input type="number" class="drink-qty" min="1" placeholder="招待杯數">
+                            <input type="number" class="addon-qty drink-addon-qty" min="0" placeholder="加購 (+&#36;30)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sec">
+            <div class="sec-title"><span class="sec-num">2</span>桌椅與佈置</div>
+            <div class="check-list">
+                <label class="check-row">
+                    <input type="checkbox" id="needSetup">
+                    <span>需要道騰團隊協助桌椅擺設（+<span id="setupFeeDisplay">800</span> 元）</span>
+                </label>
+                <label class="check-row">
+                    <input type="checkbox" id="needReset">
+                    <span>需要道騰團隊協助桌椅復原（+<span id="resetFeeDisplay">800</span> 元）</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="sec">
+            <div class="sec-title"><span class="sec-num">3</span>折抵項目（可多選）</div>
+            <div class="disc-grid">
+                <label class="check-row"><input type="checkbox" class="discount" value="200"> IG / FB tag（-200）</label>
+                <label class="check-row"><input type="checkbox" class="discount" value="200"> Google 5星好評（-200）</label>
+                <label class="check-row"><input type="checkbox" class="discount" value="200"> 拍攝短影片（-200）</label>
+                <label class="check-row"><input type="checkbox" class="discount" value="200"> FB 分享+標記（-200）</label>
+            </div>
+        </div>
+
+        <div class="sec">
+            <div class="sec-title"><span class="sec-num">4</span>稅金選項</div>
+            <div class="tax-row">
+                <label><input type="radio" name="taxOption" value="taxed" checked> 含稅（+5% 營業稅）</label>
+                <label><input type="radio" name="taxOption" value="untaxed"> 未稅</label>
+            </div>
+        </div>
+
+        <button type="button" class="calc-btn" id="btnCalculate">立即試算與產生需求單</button>
+
+        <div class="summary-box" id="summaryBox">
+            <h3>費用明細與需求總覽</h3>
+            <div id="summary"></div>
+            <div class="total-amount" id="totalDisplay"></div>
+            <div class="msg-title">專屬客服對接訊息</div>
+            <p class="msg-hint">點擊下方按鈕可複製完整需求，貼至 Dao Teng LINE@ 由專屬秘書建檔。</p>
+            <textarea id="finalMessage" readonly></textarea>
+            <button type="button" class="copy-btn" id="btnCopy">複製完整訊息並聯絡秘書</button>
+        </div>
+    </div>
+</div>
+</div>
+
+<script>
+(function () {
+    var root = document.getElementById('dt-vip-calc');
+    if (!root) return;
+
+    /* 避開 Strikingly $' 特殊標記 */
+    var money = '\u0024';
+
+    var venues = [
+        { name: '20A教室', capacity: 50, weekday: 800, holiday: 1000, equipment: '懸吊式投影機、120吋布幕、固定式音響(4支無線麥克風)、高度3米' },
+        { name: '20B教室', capacity: 30, weekday: 600, holiday: 800, equipment: '懸吊式投影機、100吋布幕、固定式音響(2支無線麥克風)' },
+        { name: '21樓VIP洽談室', capacity: 4, weekday: 250, holiday: null, equipment: '基本洽談空間' },
+        { name: '21會議室', capacity: 10, weekday: 350, holiday: null, equipment: '懸吊式投影機、100吋布幕、白板（與27樓共用移動式音響、2支無線麥克風）' },
+        { name: '21樓多功能室', capacity: 10, weekday: 350, holiday: 500, equipment: '移動式85吋電視*1、移動式白板(180cm)*1' },
+        { name: '21樓開放空間', capacity: 30, weekday: null, holiday: 1300, equipment: '移動式85吋電視*1、移動式白板(180cm)*1' },
+        { name: '2121教室', capacity: 100, weekday: 2500, holiday: 2800, equipment: '懸吊式投影機、150吋電動布幕、固定50吋電視*2、固定式音響(4支無線麥克風)、180*45桌子' },
+        { name: '2101教室', capacity: 36, weekday: 700, holiday: 1000, equipment: '懸吊式投影機、100吋布幕、固定式音響(2支無線麥克風)、140*40桌子*18' },
+        { name: '27會議室', capacity: 10, weekday: 350, holiday: 500, equipment: '懸吊式投影機、100吋布幕、白板（與27樓共用移動式音響、2支無線麥克風）' },
+        { name: '27樓公共半開放空間', capacity: 15, weekday: 350, holiday: 500, equipment: '懸吊式投影機、100吋布幕、微波爐、烤箱、長桌*2、移動式音響(舊)*1、2支無線麥克風' },
+        { name: '27樓B洽談室', capacity: 4, weekday: 200, holiday: 200, equipment: '黑板' },
+        { name: '28樓F1教室', capacity: 20, weekday: 500, holiday: 500, equipment: '懸吊式投影機、100吋布幕、移動式音響(金)*1、2支無線麥克風' }
+    ];
+
+    function getFreePortions(venueName) {
+        if (['20A教室', '20B教室', '2101教室'].indexOf(venueName) !== -1) return 30;
+        if (venueName === '2121教室') return 60;
+        return 0;
+    }
+
+    function clearDrinkSelections() {
+        var cbs = root.querySelectorAll('.drink-cb');
+        for (var i = 0; i < cbs.length; i++) {
+            cbs[i].checked = false;
+            var parent = cbs[i].closest('.drink-item');
+            if (!parent) continue;
+            var freeQty = parent.querySelector('.drink-qty');
+            var addonQty = parent.querySelector('.drink-addon-qty');
+            if (freeQty) { freeQty.style.display = 'none'; freeQty.value = ''; }
+            if (addonQty) { addonQty.style.display = 'none'; addonQty.value = ''; }
+        }
+    }
+
+    function clearVipSelections() {
+        var cbs = root.querySelectorAll('.dessert-cb');
+        for (var i = 0; i < cbs.length; i++) {
+            cbs[i].checked = false;
+            var addon = cbs[i].closest('.dessert-item');
+            if (addon) {
+                var input = addon.querySelector('.dessert-addon-qty');
+                if (input) { input.style.display = 'none'; input.value = ''; }
+            }
+        }
+        clearDrinkSelections();
+    }
+
+    function toggleDrinkQtyDisplay(checkbox, format) {
+        var parent = checkbox.closest('.drink-item');
+        if (!parent) return;
+        var freeQty = parent.querySelector('.drink-qty');
+        var addonQty = parent.querySelector('.drink-addon-qty');
+        if (checkbox.checked) {
+            if (format === '杯裝') {
+                if (freeQty) {
+                    freeQty.style.display = 'inline-block';
+                    if (!freeQty.value) freeQty.value = '1';
+                }
+            } else {
+                if (freeQty) { freeQty.style.display = 'none'; freeQty.value = ''; }
+            }
+            if (addonQty) addonQty.style.display = 'inline-block';
+        } else {
+            if (freeQty) { freeQty.style.display = 'none'; freeQty.value = ''; }
+            if (addonQty) { addonQty.style.display = 'none'; addonQty.value = ''; }
+        }
+    }
+
+    function changeDrinkFormat() {
+        var formatEl = root.querySelector('input[name="drinkFormat"]:checked');
+        if (!formatEl) return;
+        var format = formatEl.value;
+        var limit = format === '杯裝' ? 3 : 2;
+        var checked = root.querySelectorAll('.drink-cb:checked');
+        if (checked.length > limit) {
+            clearDrinkSelections();
+            alert('切換為「' + format + '」，最多只能選 ' + limit + ' 款飲品，已為您重置飲品選擇。');
+        } else {
+            for (var i = 0; i < checked.length; i++) {
+                toggleDrinkQtyDisplay(checked[i], format);
+            }
+        }
+    }
+
+    function handleDrinkCheckbox(checkbox) {
+        var formatEl = root.querySelector('input[name="drinkFormat"]:checked');
+        var format = formatEl ? formatEl.value : '杯裝';
+        var limit = format === '杯裝' ? 3 : 2;
+        var checkedCount = root.querySelectorAll('.drink-cb:checked').length;
+        if (checkedCount > limit) {
+            checkbox.checked = false;
+            alert(format + '模式下，最多只能選擇 ' + limit + ' 款飲品喔！');
+            return;
+        }
+        toggleDrinkQtyDisplay(checkbox, format);
+    }
+
+    function updateEquipmentInfo() {
+        var venueName = document.getElementById('venueSelect').value;
+        var venue = null;
+        for (var i = 0; i < venues.length; i++) {
+            if (venues[i].name === venueName) { venue = venues[i]; break; }
+        }
+        var box = document.getElementById('equipmentBox');
+        var details = document.getElementById('equipmentDetails');
+        if (venue && venue.equipment) {
+            details.textContent = venue.equipment;
+            box.style.display = 'block';
+        } else {
+            box.style.display = 'none';
+        }
+        var fee = (venue && venue.name === '2121教室') ? 1500 : 800;
+        document.getElementById('setupFeeDisplay').textContent = String(fee);
+        document.getElementById('resetFeeDisplay').textContent = String(fee);
+    }
+
+    function updateVenueOptions() {
+        var num = parseInt(document.getElementById('attendees').value, 10) || 1;
+        var dayType = document.getElementById('dayType').value;
+        var select = document.getElementById('venueSelect');
+        var currentSelected = select.value;
+        select.innerHTML = '';
+        for (var i = 0; i < venues.length; i++) {
+            var v = venues[i];
+            var price = dayType === 'weekday' ? v.weekday : v.holiday;
+            if (price && v.capacity >= num) {
+                var option = document.createElement('option');
+                option.value = v.name;
+                option.textContent = v.name + '（容納' + v.capacity + '人，' + price + '元/時）';
+                select.appendChild(option);
+            }
+        }
+        if (currentSelected) {
+            for (var j = 0; j < select.options.length; j++) {
+                if (select.options[j].value === currentSelected) {
+                    select.value = currentSelected;
+                    break;
+                }
+            }
+        }
+        updateEquipmentInfo();
+        checkVipStatus();
+    }
+
+    function checkVipStatus() {
+        var venueName = document.getElementById('venueSelect').value;
+        var hours = parseInt(document.getElementById('hours').value, 10) || 0;
+        var upsellMsg = document.getElementById('upsell-message');
+        var vipSection = document.getElementById('vipSection');
+        var drinksSection = document.getElementById('drinksSection');
+
+        if (!venueName || hours <= 0) {
+            upsellMsg.style.display = 'none';
+            vipSection.style.display = 'none';
+            return;
+        }
+
+        var isGroupA = ['20A教室', '20B教室', '2101教室'].indexOf(venueName) !== -1;
+        var isGroupB = venueName === '2121教室';
+        var freePortions = getFreePortions(venueName);
+
+        if (freePortions > 0) {
+            document.getElementById('vipQuotaNotice').innerHTML =
+                '專屬回饋：本場地享有免費招待額度 <strong>' + freePortions + ' 人份</strong>';
+        }
+
+        vipSection.style.display = 'none';
+        drinksSection.style.display = 'none';
+        upsellMsg.style.display = 'block';
+        upsellMsg.style.backgroundColor = '#fef3c7';
+        upsellMsg.style.color = '#92400e';
+
+        if (isGroupA) {
+            if (hours >= 8) {
+                vipSection.style.display = 'block';
+                upsellMsg.innerHTML = '已成功解鎖【街趣 BLOCK&】手作點心招待！請於下方挑選。';
+                upsellMsg.style.backgroundColor = '#d1fae5';
+                upsellMsg.style.color = '#065f46';
+            } else {
+                upsellMsg.innerHTML = '差 ' + (8 - hours) + ' 小時即可解鎖「街趣 BLOCK& 手作點心招待」！';
+                clearVipSelections();
+            }
+        } else if (isGroupB) {
+            if (hours >= 8) {
+                vipSection.style.display = 'block';
+                drinksSection.style.display = 'block';
+                upsellMsg.innerHTML = '已解鎖【街趣 BLOCK&】手作點心 ＆ 精選茶飲招待！請挑選品項。';
+                upsellMsg.style.backgroundColor = '#d1fae5';
+                upsellMsg.style.color = '#065f46';
+            } else if (hours >= 4) {
+                vipSection.style.display = 'block';
+                upsellMsg.innerHTML = '已解鎖點心招待！再加 ' + (8 - hours) + ' 小時即可加碼解鎖「精選茶飲」！';
+                clearDrinkSelections();
+            } else {
+                upsellMsg.innerHTML = '差 ' + (4 - hours) + ' 小時即可解鎖「街趣 BLOCK& 手作點心招待」！';
+                clearVipSelections();
+            }
+        } else {
+            upsellMsg.style.display = 'none';
+            clearVipSelections();
+        }
+    }
+
+    function calculateTotal() {
+        var date = document.getElementById('bookDate').value;
+        var hours = parseInt(document.getElementById('hours').value, 10) || 0;
+        var attendees = parseInt(document.getElementById('attendees').value, 10) || 0;
+        var setup = document.getElementById('needSetup').checked;
+        var reset = document.getElementById('needReset').checked;
+        var dayType = document.getElementById('dayType').value;
+        var venueName = document.getElementById('venueSelect').value;
+        var taxOpt = root.querySelector('input[name="taxOption"]:checked');
+        var isTaxed = taxOpt && taxOpt.value === 'taxed';
+        var taxLabel = isTaxed ? '含稅' : '未稅';
+
+        if (hours <= 0) { alert('請輸入有效的租借時數！'); return; }
+        if (!venueName) { alert('目前人數無符合的場地，請調整人數。'); return; }
+
+        var discountsEl = root.querySelectorAll('.discount:checked');
+        var discounts = 0;
+        var discountNames = [];
+        for (var d = 0; d < discountsEl.length; d++) {
+            discounts += parseInt(discountsEl[d].value, 10);
+            var txt = discountsEl[d].parentNode.textContent || '';
+            discountNames.push(txt.replace(/（.*$/, '').replace(/\(.*$/, '').trim());
+        }
+
+        var venue = null;
+        for (var v = 0; v < venues.length; v++) {
+            if (venues[v].name === venueName) { venue = venues[v]; break; }
+        }
+        if (!venue) return;
+
+        var unitPrice = dayType === 'weekday' ? venue.weekday : venue.holiday;
+        var base = unitPrice * hours;
+        var setupResetFee = venue.name === '2121教室' ? 1500 : 800;
+        var setupFee = setup ? setupResetFee : 0;
+        var resetFee = reset ? setupResetFee : 0;
+
+        var dessertAddonCost = 0;
+        var drinkAddonCost = 0;
+        var extraDessertHtml = '';
+        var extraDrinkHtml = '';
+        var dessertDetailsLineMsg = [];
+        var drinkDetailsLineMsg = [];
+
+        if (document.getElementById('vipSection').style.display === 'block') {
+            var dessertCbs = root.querySelectorAll('.dessert-cb:checked');
+            for (var i = 0; i < dessertCbs.length; i++) {
+                var cb = dessertCbs[i];
+                var addonInput = cb.closest('.dessert-item').querySelector('.dessert-addon-qty');
+                var addonQty = parseInt(addonInput && addonInput.value, 10) || 0;
+                var itemMsg = cb.value;
+                if (addonQty > 0) {
+                    var itemCost = addonQty * 10;
+                    dessertAddonCost += itemCost;
+                    extraDessertHtml += '加購點心：' + cb.value + ' ' + addonQty + ' 份 × ' + money + '10 = ' + money + itemCost + '<br>';
+                    itemMsg += ' (另加購 +' + addonQty + ' 份)';
+                }
+                dessertDetailsLineMsg.push(itemMsg);
+            }
+
+            if (document.getElementById('drinksSection').style.display === 'block') {
+                var drinkFormatEl = root.querySelector('input[name="drinkFormat"]:checked');
+                var drinkFormat = drinkFormatEl ? drinkFormatEl.value : '杯裝';
+                var drinkCbs = root.querySelectorAll('.drink-cb:checked');
+                for (var j = 0; j < drinkCbs.length; j++) {
+                    var dcb = drinkCbs[j];
+                    var parent = dcb.closest('.drink-item');
+                    var freeQty = parseInt(parent.querySelector('.drink-qty').value, 10) || 0;
+                    var dAddonQty = parseInt(parent.querySelector('.drink-addon-qty').value, 10) || 0;
+                    var dMsg = dcb.value;
+                    if (drinkFormat === '杯裝' && freeQty > 0) dMsg += ' x' + freeQty + '杯';
+                    if (dAddonQty > 0) {
+                        var dCost = dAddonQty * 30;
+                        drinkAddonCost += dCost;
+                        extraDrinkHtml += '加購飲品：' + dcb.value + ' ' + dAddonQty + ' 杯 × ' + money + '30 = ' + money + dCost + '<br>';
+                        dMsg += ' (另加購 +' + dAddonQty + ' 杯)';
+                    }
+                    drinkDetailsLineMsg.push(dMsg);
+                }
+            }
+        }
+
+        var subtotal = base + setupFee + resetFee + dessertAddonCost + drinkAddonCost;
+        var discount = Math.min(discounts, subtotal);
+        var afterDiscount = subtotal - discount;
+        var tax = isTaxed ? Math.round(afterDiscount * 0.05) : 0;
+        var finalAmt = afterDiscount + tax;
+
+        var taxDisplayHtml = isTaxed
+            ? '5%營業稅：' + money + tax + '<br>'
+            : '營業稅：未稅<br>';
+
+        var summaryHTML =
+            '預約日期：' + (date || '未填寫') + '<br>' +
+            '預計人數：' + attendees + ' 人<br>' +
+            '選擇場地：' + venue.name + '<br>' +
+            '場地報價：' + unitPrice + '元/時 × ' + hours + ' 小時 = ' + money + base + '<br>' +
+            (setup ? '桌椅擺設協助：' + money + setupFee + '<br>' : '') +
+            (reset ? '桌椅復原協助：' + money + resetFee + '<br>' : '') +
+            extraDessertHtml +
+            extraDrinkHtml +
+            (discount > 0 ? '折抵金額：-' + money + discount + ' (' + discountNames.join('、') + ')<br>' : '') +
+            taxDisplayHtml;
+
+        document.getElementById('summary').innerHTML = summaryHTML;
+        document.getElementById('totalDisplay').textContent = '總金額（' + taxLabel + '）：' + money + finalAmt + ' 元';
+        document.getElementById('summaryBox').style.display = 'block';
+
+        var msg = '【Dao Teng VIP 場地預約需求單】\n';
+        msg += '日期：' + (date || '未填寫') + '\n';
+        msg += '人數：' + attendees + ' 人\n';
+        msg += '場地：' + venue.name + '\n';
+        msg += '時數：' + hours + ' 小時\n';
+        msg += '總額(' + taxLabel + ')：' + money + finalAmt + ' 元\n';
+
+        var needs = [];
+        if (setup) needs.push('需協助擺設');
+        if (reset) needs.push('需協助復原');
+        if (discount > 0) needs.push('使用優惠(' + discountNames.join('、') + ')');
+        if (needs.length > 0) msg += '附加需求：' + needs.join('、') + '\n';
+
+        if (document.getElementById('vipSection').style.display === 'block') {
+            var freePortions = getFreePortions(venueName);
+            msg += '\n[已觸發 VIP 街趣 BLOCK& 招待專案 (本場招待 ' + freePortions + ' 人份)]\n';
+            msg += '點心選擇(' + dessertDetailsLineMsg.length + '/3)：' +
+                (dessertDetailsLineMsg.length > 0 ? dessertDetailsLineMsg.join('、') : '尚未選擇') + '\n';
+
+            if (document.getElementById('drinksSection').style.display === 'block') {
+                var df = root.querySelector('input[name="drinkFormat"]:checked');
+                var drinkFormat2 = df ? df.value : '杯裝';
+                if (drinkDetailsLineMsg.length > 0) {
+                    msg += '飲品選擇 (' + drinkFormat2 + ')：' + drinkDetailsLineMsg.join('、') + '\n';
+                    if (drinkFormat2 === '桶裝') {
+                        msg += ' *(系統將依 ' + attendees + ' 人數準備適當桶數，每桶約5000ml/30人份)*\n';
+                    }
+                    msg += ' *(飲品皆為固定1分糖、微冰)*\n';
+                } else {
+                    msg += '飲品選擇：尚未選擇\n';
+                }
+            }
+            msg += '備註：餐飲請依上述指定數量於中場時間提供。';
+        }
+
+        document.getElementById('finalMessage').value = msg;
+        try {
+            document.getElementById('summaryBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } catch (e) {}
+    }
+
+    function copyAndSend() {
+        var msg = document.getElementById('finalMessage').value;
+        if (!msg) { alert('請先點擊試算按鈕產生明細！'); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(msg).then(function () {
+                alert('預約需求已成功複製！\n\n您可以直接貼上至 Line 傳送給道騰秘書確認檔期。');
+            }).catch(function () {
+                alert('複製失敗，請手動全選文字複製。');
+            });
+        } else {
+            var ta = document.getElementById('finalMessage');
+            ta.select();
+            try {
+                document.execCommand('copy');
+                alert('預約需求已成功複製！');
+            } catch (e) {
+                alert('請手動全選文字複製。');
+            }
+        }
+    }
+
+    function setupDessertLimitAndAddon() {
+        var cbs = root.querySelectorAll('.dessert-cb');
+        for (var i = 0; i < cbs.length; i++) {
+            cbs[i].addEventListener('change', function () {
+                var checkedCount = root.querySelectorAll('.dessert-cb:checked').length;
+                if (checkedCount > 3) {
+                    this.checked = false;
+                    alert('點心最多只能選擇 3 款喔！');
+                    return;
+                }
+                var addonInput = this.closest('.dessert-item').querySelector('.dessert-addon-qty');
+                if (this.checked) {
+                    addonInput.style.display = 'inline-block';
+                } else {
+                    addonInput.style.display = 'none';
+                    addonInput.value = '';
+                }
+            });
+        }
+    }
+
+    function bind() {
+        var tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('bookDate').value = tomorrow.toISOString().split('T')[0];
+
+        updateVenueOptions();
+        setupDessertLimitAndAddon();
+
+        document.getElementById('attendees').addEventListener('input', updateVenueOptions);
+        document.getElementById('dayType').addEventListener('change', updateVenueOptions);
+        document.getElementById('venueSelect').addEventListener('change', function () {
+            updateEquipmentInfo();
+            checkVipStatus();
+        });
+        document.getElementById('hours').addEventListener('input', checkVipStatus);
+
+        var drinkRadios = root.querySelectorAll('input[name="drinkFormat"]');
+        for (var r = 0; r < drinkRadios.length; r++) {
+            drinkRadios[r].addEventListener('change', changeDrinkFormat);
+        }
+
+        var drinkCbs = root.querySelectorAll('.drink-cb');
+        for (var c = 0; c < drinkCbs.length; c++) {
+            drinkCbs[c].addEventListener('change', function () {
+                handleDrinkCheckbox(this);
+            });
+        }
+
+        document.getElementById('btnCalculate').addEventListener('click', calculateTotal);
+        document.getElementById('btnCopy').addEventListener('click', copyAndSend);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bind);
+    } else {
+        bind();
+    }
+})();
+</script>
+</body>
+</html>
