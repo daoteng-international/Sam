@@ -1,26 +1,26 @@
 # sam-the-best
 
-道騰 DT 國際 — 餐飲代訂系統（獨立網頁版）
+道騰 DT 國際 — 官網嵌入用獨立網頁
 
 ## 用途
 
-此頁面為**獨立靜態網頁**，透過 GitHub Pages 託管，供 Strikingly 官網以 `iframe` 方式嵌入。
+此 repo 的頁面皆為**獨立靜態網頁**，透過 GitHub Pages 託管，供 Strikingly 官網以 `iframe` 方式嵌入。
 
 > 先前直接把 HTML + JavaScript 貼進 Strikingly 的「自訂 HTML / Custom Code」，會被平台當成純文字渲染，導致首頁出現整段原始碼。這是 Strikingly 的平台限制，不是程式錯誤。改用 iframe 嵌入可完全隔離執行環境。
 
-## 檔案
+## 頁面清單
 
-- `catering-order.html` — 完整訂購系統（單一檔案，含 HTML / CSS / JavaScript，PDF 匯出使用 html2pdf.js CDN）
-
-## 公開網址
-
-```
-https://armand7951.github.io/sam-the-best/catering-order.html
-```
+| 檔案 | 說明 | 網址 |
+|---|---|---|
+| `index.html` | 工具總覽首頁 | https://armand7951.github.io/sam-the-best/ |
+| `catering-order.html` | 餐飲代訂系統（含 PDF 匯出，使用 html2pdf.js CDN） | https://armand7951.github.io/sam-the-best/catering-order.html |
+| `vip-venue-calc.html` | DT Space VIP 活動場地試算預約（零外部相依） | https://armand7951.github.io/sam-the-best/vip-venue-calc.html |
 
 ## Strikingly 嵌入方式
 
-在 Strikingly 頁面新增一個 **HTML 區塊**，貼入下列程式碼（只有這一段，不要貼整份系統原始碼）：
+在 Strikingly 頁面新增一個 **HTML 區塊**，只貼入對應的 `<iframe>` 標籤（不要貼整份系統原始碼）。
+
+### 餐飲代訂系統
 
 ```html
 <iframe
@@ -31,19 +31,38 @@ https://armand7951.github.io/sam-the-best/catering-order.html
 </iframe>
 ```
 
-### 關於高度
+### VIP 場地試算預約
 
-實測頁面高度（視窗寬 1280px）：
+```html
+<iframe
+  src="https://armand7951.github.io/sam-the-best/vip-venue-calc.html"
+  style="width:100%;height:1500px;border:0;"
+  loading="lazy"
+  allow="clipboard-write"
+  title="DT Space VIP 活動場地試算預約">
+</iframe>
+```
 
-| 狀態 | 頁面高度 |
-|---|---|
-| 未勾選任何廠商 | 1290 px |
-| 勾選全部 8 家廠商 | 9193 px |
+> `allow="clipboard-write"` 為必要屬性。頁面的「複製完整訊息並聯絡秘書」按鈕使用 `navigator.clipboard.writeText()`，而 Permissions Policy 對 `clipboard-write` 的預設允許範圍是 `self`；跨網域 iframe 若未經此屬性授權會被拒絕，按鈕會跳出「複製失敗，請手動全選文字複製」。
 
-落差達 7 倍，固定高度無法同時滿足兩端。上方採 `1400px`：初始畫面完整不留白，勾選廠商後於 iframe 內部捲動瀏覽菜單。
+## 關於 iframe 高度
 
-若要讓 iframe 隨內容自動長高（消除內部捲軸），需在本頁加入 `postMessage` 高度回報，並於 Strikingly 端加入對應的接收 script。
+實測頁面高度：
+
+| 頁面 | 狀態 | 桌機 (1280px) | 手機 (390px) |
+|---|---|---|---|
+| `catering-order.html` | 未勾選任何廠商 | 1290 px | — |
+| `catering-order.html` | 勾選全部 8 家廠商 | 9193 px | — |
+| `vip-venue-calc.html` | 初始畫面 | 1391 px | 1845 px |
+| `vip-venue-calc.html` | 解鎖 VIP 區塊 | 2367 px | 2963 px |
+| `vip-venue-calc.html` | 全部展開＋試算結果 | 3279 px | 4193 px |
+
+內容高度隨使用者操作大幅變動，固定高度無法同時滿足所有狀態。上方建議值以「初始畫面不留白」為準，展開後於 iframe 內部捲動。
+
+若要讓 iframe 隨內容自動長高（消除內部捲軸），需在頁面加入 `postMessage` 高度回報，並於 Strikingly 端加入對應的接收 script。
 
 ## 更新方式
 
-修改 `catering-order.html` 後 commit + push 到 `main`，GitHub Pages 會自動重新部署（約 1 分鐘生效）。
+修改檔案後 commit + push 到 `main`，GitHub Pages 會自動重新部署（約 1 分鐘生效）。
+
+推送後若瀏覽器仍顯示舊版，是本地快取；用 `?v=時間戳` 參數或強制重新整理即可確認。
