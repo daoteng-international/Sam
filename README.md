@@ -51,7 +51,22 @@
 ```html
 <iframe
   src="https://daoteng-international.github.io/Sam/virtual-office-pricing.html"
-  style="width:100%;height:1150px;border:0;"
+  style="width:100%;height:1000px;border:0;"
+  loading="lazy"
+  title="DT Space 虛擬辦公室方案價格">
+</iframe>
+```
+
+此頁高度**不隨使用者操作改變**（切換 1／2／3 年繳只換數字，版面高度固定），但手機版三張方案卡改為直向堆疊，高度會來到 1982 px。若要讓手機也不出現內部捲軸，改貼下列版本：
+
+```html
+<style>
+  #dt-vo-frame { width:100%; height:2050px; border:0; }
+  @media (min-width: 768px) { #dt-vo-frame { height:1000px; } }
+</style>
+<iframe
+  id="dt-vo-frame"
+  src="https://daoteng-international.github.io/Sam/virtual-office-pricing.html"
   loading="lazy"
   title="DT Space 虛擬辦公室方案價格">
 </iframe>
@@ -68,7 +83,7 @@
 | `vip-venue-calc.html` | 初始畫面 | 1391 px | 1845 px |
 | `vip-venue-calc.html` | 解鎖 VIP 區塊 | 2367 px | 2963 px |
 | `vip-venue-calc.html` | 全部展開＋試算結果 | 3279 px | 4193 px |
-| `virtual-office-pricing.html` | 固定（切換期距不改變高度） | 811 px | 1667 px |
+| `virtual-office-pricing.html` | 固定（切換期距不改變高度） | 959 px | 1982 px |
 
 內容高度隨使用者操作大幅變動的頁面，固定高度無法同時滿足所有狀態。上方建議值以「初始畫面不留白」為準，展開後於 iframe 內部捲動。
 
