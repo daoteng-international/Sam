@@ -1,4 +1,4 @@
-# sam-the-best
+# Sam
 
 道騰 DT 國際 — 官網嵌入用獨立網頁
 
@@ -12,9 +12,10 @@
 
 | 檔案 | 說明 | 網址 |
 |---|---|---|
-| `index.html` | 工具總覽首頁 | https://armand7951.github.io/sam-the-best/ |
-| `catering-order.html` | 餐飲代訂系統（含 PDF 匯出，使用 html2pdf.js CDN） | https://armand7951.github.io/sam-the-best/catering-order.html |
-| `vip-venue-calc.html` | DT Space VIP 活動場地試算預約（零外部相依） | https://armand7951.github.io/sam-the-best/vip-venue-calc.html |
+| `index.html` | 工具總覽首頁 | https://daoteng-international.github.io/Sam/ |
+| `catering-order.html` | 餐飲代訂系統（含 PDF 匯出，使用 html2pdf.js CDN） | https://daoteng-international.github.io/Sam/catering-order.html |
+| `vip-venue-calc.html` | DT Space VIP 活動場地試算預約（零外部相依） | https://daoteng-international.github.io/Sam/vip-venue-calc.html |
+| `virtual-office-pricing.html` | DT Space 虛擬辦公室方案價格（零外部相依） | https://daoteng-international.github.io/Sam/virtual-office-pricing.html |
 
 ## Strikingly 嵌入方式
 
@@ -24,7 +25,7 @@
 
 ```html
 <iframe
-  src="https://armand7951.github.io/sam-the-best/catering-order.html"
+  src="https://daoteng-international.github.io/Sam/catering-order.html"
   style="width:100%;height:1400px;border:0;"
   loading="lazy"
   title="道騰 DT 國際 餐飲代訂系統">
@@ -35,7 +36,7 @@
 
 ```html
 <iframe
-  src="https://armand7951.github.io/sam-the-best/vip-venue-calc.html"
+  src="https://daoteng-international.github.io/Sam/vip-venue-calc.html"
   style="width:100%;height:1500px;border:0;"
   loading="lazy"
   allow="clipboard-write"
@@ -44,6 +45,17 @@
 ```
 
 > `allow="clipboard-write"` 為必要屬性。頁面的「複製完整訊息並聯絡秘書」按鈕使用 `navigator.clipboard.writeText()`，而 Permissions Policy 對 `clipboard-write` 的預設允許範圍是 `self`；跨網域 iframe 若未經此屬性授權會被拒絕，按鈕會跳出「複製失敗，請手動全選文字複製」。
+
+### 虛擬辦公室方案價格
+
+```html
+<iframe
+  src="https://daoteng-international.github.io/Sam/virtual-office-pricing.html"
+  style="width:100%;height:1150px;border:0;"
+  loading="lazy"
+  title="DT Space 虛擬辦公室方案價格">
+</iframe>
+```
 
 ## 關於 iframe 高度
 
@@ -56,8 +68,9 @@
 | `vip-venue-calc.html` | 初始畫面 | 1391 px | 1845 px |
 | `vip-venue-calc.html` | 解鎖 VIP 區塊 | 2367 px | 2963 px |
 | `vip-venue-calc.html` | 全部展開＋試算結果 | 3279 px | 4193 px |
+| `virtual-office-pricing.html` | 固定（切換期距不改變高度） | 811 px | 1667 px |
 
-內容高度隨使用者操作大幅變動，固定高度無法同時滿足所有狀態。上方建議值以「初始畫面不留白」為準，展開後於 iframe 內部捲動。
+內容高度隨使用者操作大幅變動的頁面，固定高度無法同時滿足所有狀態。上方建議值以「初始畫面不留白」為準，展開後於 iframe 內部捲動。
 
 若要讓 iframe 隨內容自動長高（消除內部捲軸），需在頁面加入 `postMessage` 高度回報，並於 Strikingly 端加入對應的接收 script。
 
@@ -66,3 +79,7 @@
 修改檔案後 commit + push 到 `main`，GitHub Pages 會自動重新部署（約 1 分鐘生效）。
 
 推送後若瀏覽器仍顯示舊版，是本地快取；用 `?v=時間戳` 參數或強制重新整理即可確認。
+
+## 歷史
+
+本 repo 內容原先託管於 `armand7951/sam-the-best`，已於 2026-08-17 完整移轉至本組織 repo（含 commit 歷史）。舊網址仍可存取，正式對外請一律使用上方 `daoteng-international.github.io/Sam/` 網址。

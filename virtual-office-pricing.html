@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DT Space 虛擬辦公室方案價格</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #EDF7F8; }
+</style>
+<style>
+#dtspace-pricing-wrapper {
+    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif;
+    background: linear-gradient(180deg, #EDF7F8 0%, #ffffff 100%);
+    color: #003D52;
+    padding: 32px 16px 40px;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+    line-height: 1.5;
+    width: 100%;
+    overflow: hidden;
+}
+#dtspace-pricing-wrapper * { box-sizing: border-box; }
+#dtspace-pricing-wrapper .dt-container { max-width: 1000px; width: 100%; margin: 0 auto; }
+@keyframes dtFadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+#dtspace-pricing-wrapper .dt-header {
+    text-align: center; margin-bottom: 40px;
+    animation: dtFadeInUp 0.6s ease-out forwards;
+}
+#dtspace-pricing-wrapper .dt-icon-box {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #EDF7F8; padding: 10px; border-radius: 14px; margin-bottom: 16px;
+}
+#dtspace-pricing-wrapper .dt-icon-box svg { width: 28px; height: 28px; color: #008AB8; }
+#dtspace-pricing-wrapper .dt-title {
+    font-size: 26px; font-weight: 900; color: #003D52; margin: 0 0 8px 0;
+}
+#dtspace-pricing-wrapper .dt-subtitle { color: #64748b; font-size: 15px; margin: 0; }
+#dtspace-pricing-wrapper .dt-grid {
+    display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 40px;
+}
+@media (min-width: 768px) {
+    #dtspace-pricing-wrapper .dt-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    #dtspace-pricing-wrapper .dt-title { font-size: 32px; }
+    #dtspace-pricing-wrapper { padding: 40px 24px 48px; }
+}
+#dtspace-pricing-wrapper .dt-card {
+    background: #fff; border: 1px solid #EDF7F8; border-radius: 20px;
+    padding: 30px 20px; display: flex; flex-direction: column; cursor: pointer;
+    position: relative; transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 4px 6px -1px rgba(0, 61, 82, 0.05);
+}
+#dtspace-pricing-wrapper .dt-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px -5px rgba(0, 61, 82, 0.15);
+}
+#dtspace-pricing-wrapper .dt-card.active {
+    border: 2px solid #008AB8;
+    box-shadow: 0 0 20px rgba(0, 138, 184, 0.15);
+    transform: translateY(-8px) scale(1.02);
+}
+#dtspace-pricing-wrapper .dt-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: #008AB8; color: #fff; font-size: 12px; font-weight: 800;
+    padding: 4px 18px; border-radius: 9999px;
+    box-shadow: 0 4px 10px rgba(0, 138, 184, 0.3); white-space: nowrap;
+}
+#dtspace-pricing-wrapper .dt-card-header { text-align: center; margin-bottom: 24px; }
+#dtspace-pricing-wrapper .dt-card-label {
+    font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+}
+#dtspace-pricing-wrapper .dt-card-label-blue { color: #008AB8; }
+#dtspace-pricing-wrapper .dt-card-label-gray { color: #94a3b8; }
+#dtspace-pricing-wrapper .dt-card-title {
+    font-size: 24px; font-weight: 900; color: #003D52; margin: 6px 0 0 0;
+}
+#dtspace-pricing-wrapper .dt-list {
+    list-style: none; padding: 0; margin: 0 0 32px 0; flex: 1;
+    color: #475569; font-size: 14px;
+}
+#dtspace-pricing-wrapper .dt-list li {
+    display: flex; align-items: flex-start; margin-bottom: 14px;
+}
+#dtspace-pricing-wrapper .dt-check-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; background: #EDF7F8; border-radius: 50%;
+    margin-right: 10px; flex-shrink: 0; margin-top: 2px;
+}
+#dtspace-pricing-wrapper .dt-check-icon svg { width: 12px; height: 12px; color: #008AB8; }
+#dtspace-pricing-wrapper .dt-pricing-footer {
+    text-align: center; border-top: 1px solid #EDF7F8; padding-top: 20px;
+}
+#dtspace-pricing-wrapper .dt-original-price {
+    color: #94a3b8; text-decoration: line-through; font-size: 12px;
+    margin-bottom: 2px; font-weight: 500;
+}
+#dtspace-pricing-wrapper .dt-price {
+    font-size: 36px; font-weight: 900; color: #008AB8; margin-bottom: 12px;
+    display: flex; align-items: baseline; justify-content: center;
+}
+#dtspace-pricing-wrapper .dt-price .dt-currency {
+    font-size: 18px; font-weight: 700; margin-right: 2px;
+}
+#dtspace-pricing-wrapper .dt-price .dt-month {
+    font-size: 14px; font-weight: 500; color: #94a3b8;
+}
+#dtspace-pricing-wrapper .dt-total {
+    padding: 8px 0; border-radius: 9999px; font-size: 14px; font-weight: 800;
+}
+#dtspace-pricing-wrapper .dt-total-light { background: #EDF7F8; color: #003D52; }
+#dtspace-pricing-wrapper .dt-total-dark { background: #008AB8; color: #fff; }
+#dtspace-pricing-wrapper .dt-period-section {
+    text-align: center; animation: dtFadeInUp 0.6s ease-out forwards;
+    animation-delay: 0.2s; opacity: 0;
+}
+#dtspace-pricing-wrapper .dt-period-title {
+    color: #64748b; font-size: 15px; font-weight: 600; margin-bottom: 16px;
+}
+#dtspace-pricing-wrapper .dt-toggle-group {
+    display: inline-flex; padding: 6px; background: #fff; border-radius: 9999px;
+    border: 1px solid #EDF7F8; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+#dtspace-pricing-wrapper .dt-period-btn {
+    padding: 12px 28px; border-radius: 9999px; font-size: 14px; font-weight: 800;
+    border: none; cursor: pointer; background: transparent; color: #64748b;
+    transition: all 0.3s; font-family: inherit;
+}
+@media (min-width: 768px) {
+    #dtspace-pricing-wrapper .dt-period-btn { padding: 12px 45px; }
+}
+#dtspace-pricing-wrapper .dt-period-btn.active {
+    background: #008AB8; color: #fff;
+    box-shadow: 0 4px 15px rgba(0, 138, 184, 0.3);
+}
+#dtspace-pricing-wrapper .dt-period-btn span { color: #008AB8; margin-left: 4px; }
+#dtspace-pricing-wrapper .dt-period-btn.active span { color: #fff; }
+</style>
+</head>
+<body>
+<div id="dtspace-pricing-wrapper">
+    <div class="dt-container">
+        <div class="dt-header">
+            <div class="dt-icon-box">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                </svg>
+            </div>
+            <h3 class="dt-title">選擇您的創業引擎</h3>
+            <p class="dt-subtitle">深耕高雄十年實績 • 專業郵務處理 • 您的安心保證</p>
+        </div>
+
+        <div class="dt-grid">
+            <div id="card-basic" class="dt-card" data-plan="basic">
+                <div class="dt-card-header">
+                    <span class="dt-card-label dt-card-label-blue">入門首選</span>
+                    <h3 class="dt-card-title">Basis 基本</h3>
+                </div>
+                <ul class="dt-list">
+                    <li><span class="dt-check-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>商業地址登記 (高雄精華區)</li>
+                    <li><span class="dt-check-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>信件/包裹代收</li>
+                    <li><span class="dt-check-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>LINE 即時郵務通知</li>
+                </ul>
+                <div class="dt-pricing-footer">
+                    <div class="dt-original-price">原價 1,800 元</div>
+                    <div class="dt-price"><span class="dt-currency">NT</span><span id="price-basic">1,380</span><span class="dt-month">元/月</span></div>
+                    <div class="dt-total dt-total-light" id="total-basic">16,560 元 / 1年</div>
+                </div>
+            </div>
+
+            <div id="card-mvp" class="dt-card active" data-plan="mvp">
+                <div class="dt-badge">熱門首選</div>
+                <div class="dt-card-header" style="margin-top:6px;">
+                    <span class="dt-card-label dt-card-label-blue">最受歡迎</span>
+                    <h3 class="dt-card-title">MVP 貴賓</h3>
+                </div>
+                <ul class="dt-list">
+                    <li><span class="dt-check-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>所有 Basic 方案內容</li>
+                    <li><span class="dt-check-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>郵務通知 (進階)</li>
+                    <li><span class="dt-check-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>各式信件掃描</li>
+                    <li><span class="dt-check-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>會議空間使用 (6hrs/月)</li>
+                    <li><span class="dt-check-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>每月免費寄送郵件 (1次)</li>
+                    <li><span class="dt-check-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>來賓訪客接待</li>
+                </ul>
+                <div class="dt-pricing-footer">
+                    <div class="dt-original-price">原價 2,500 元</div>
+                    <div class="dt-price"><span class="dt-currency">NT</span><span id="price-mvp">1,780</span><span class="dt-month">元/月</span></div>
+                    <div class="dt-total dt-total-dark" id="total-mvp">21,360 元 / 1年</div>
+                </div>
+            </div>
+
+            <div id="card-vip" class="dt-card" data-plan="vip">
+                <div class="dt-card-header">
+                    <span class="dt-card-label dt-card-label-gray">頂級規格</span>
+                    <h3 class="dt-card-title">VIP 尊爵</h3>
+                </div>
+                <ul class="dt-list">
+                    <li><span class="dt-check-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>所有 MVP 方案內容</li>
+                    <li><span class="dt-check-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>會議空間使用 (12hrs/月)</li>
+                    <li><span class="dt-check-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>每月免費寄送郵件 (3次)</li>
+                    <li><span class="dt-check-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>Ecall 雲端總機系統</li>
+                    <li><span class="dt-check-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>使用共同工作工位 (24hrs/月)</li>
+                    <li><span class="dt-check-icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>可跨館使用</li>
+                </ul>
+                <div class="dt-pricing-footer">
+                    <div class="dt-original-price">原價 3,800 元</div>
+                    <div class="dt-price"><span class="dt-currency">NT</span><span id="price-vip">2,580</span><span class="dt-month">元/月</span></div>
+                    <div class="dt-total dt-total-light" id="total-vip">30,960 元 / 1年</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dt-period-section">
+            <p class="dt-period-title">選擇合約期間（租期越長，優惠越多）</p>
+            <div class="dt-toggle-group">
+                <button type="button" class="dt-period-btn active" data-months="12">1年繳</button>
+                <button type="button" class="dt-period-btn" data-months="24">2年繳 <span>省更多</span></button>
+                <button type="button" class="dt-period-btn" data-months="36">3年繳 <span>超划算</span></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var monthly = {
+        basic: {12: 1380, 24: 1280, 36: 1080},
+        mvp: {12: 1780, 24: 1580, 36: 1380},
+        vip: {12: 2580, 24: 2280, 36: 1980}
+    };
+    /* 預先算好總價字串，避免 JS 內出現 * 與金額符號組合 */
+    var totals = {
+        basic: {12: '16,560 元 / 1年', 24: '30,720 元 / 2年', 36: '38,880 元 / 3年'},
+        mvp: {12: '21,360 元 / 1年', 24: '37,920 元 / 2年', 36: '49,680 元 / 3年'},
+        vip: {12: '30,960 元 / 1年', 24: '54,720 元 / 2年', 36: '71,280 元 / 3年'}
+    };
+    var root = document.getElementById('dtspace-pricing-wrapper');
+    if (!root) return;
+
+    function setText(id, text) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = text;
+    }
+
+    function selectPlan(name) {
+        var cards = root.querySelectorAll('.dt-card');
+        for (var i = 0; i < cards.length; i++) cards[i].classList.remove('active');
+        var target = document.getElementById('card-' + name);
+        if (target) target.classList.add('active');
+    }
+
+    function updatePeriod(months) {
+        var btns = root.querySelectorAll('.dt-period-btn');
+        for (var i = 0; i < btns.length; i++) {
+            btns[i].classList.toggle('active', parseInt(btns[i].getAttribute('data-months'), 10) === months);
+        }
+        var plans = ['basic', 'mvp', 'vip'];
+        for (var j = 0; j < plans.length; j++) {
+            var p = plans[j];
+            setText('price-' + p, monthly[p][months].toLocaleString());
+            setText('total-' + p, totals[p][months]);
+        }
+    }
+
+    var cards = root.querySelectorAll('.dt-card');
+    for (var c = 0; c < cards.length; c++) {
+        cards[c].addEventListener('click', function () {
+            selectPlan(this.getAttribute('data-plan'));
+        });
+    }
+    var periodBtns = root.querySelectorAll('.dt-period-btn');
+    for (var b = 0; b < periodBtns.length; b++) {
+        periodBtns[b].addEventListener('click', function () {
+            updatePeriod(parseInt(this.getAttribute('data-months'), 10));
+        });
+    }
+})();
+</script>
+</body>
+</html>
