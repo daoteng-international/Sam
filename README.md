@@ -78,8 +78,8 @@
 
 | 頁面 | 狀態 | 桌機 (1280px) | 手機 (390px) |
 |---|---|---|---|
-| `catering-order.html` | 未勾選任何廠商 | 1290 px | — |
-| `catering-order.html` | 勾選全部 8 家廠商 | 9193 px | — |
+| `catering-order.html` | 未勾選任何廠商 | 1379 px | 2195 px |
+| `catering-order.html` | 勾選全部 8 家廠商 | 9568 px | 10714 px |
 | `vip-venue-calc.html` | 初始畫面 | 1391 px | 1845 px |
 | `vip-venue-calc.html` | 解鎖 VIP 區塊 | 2367 px | 2963 px |
 | `vip-venue-calc.html` | 全部展開＋試算結果 | 3279 px | 4193 px |
@@ -94,6 +94,10 @@
 修改檔案後 commit + push 到 `main`，GitHub Pages 會自動重新部署（約 1 分鐘生效）。
 
 推送後若瀏覽器仍顯示舊版，是本地快取；用 `?v=時間戳` 參數或強制重新整理即可確認。
+
+## 版本紀錄
+
+- `catering-order.html` 於 2026-08-23 更新至 **Aug2026 版**：新增廠商 A／B／C 休息日檢查（A 週六休息、B 與 C 週六日不配送），廠商 A、D 菜單品項增加，明細表空白列問題已由原始碼端以 `data-vendor-id` 判斷修正。網址未變，Strikingly 端不需調整。
 
 ## 歷史
 
