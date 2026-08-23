@@ -93,8 +93,10 @@
             border-radius: 8px;
             font-size: 14px;
             outline: none;
+            background: white;
         }
-        .input-group input:focus { border-color: var(--primary-color); }
+        .input-group input:focus,
+        .input-group select:focus { border-color: var(--primary-color); }
         .vendor-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -109,10 +111,17 @@
             align-items: center;
             gap: 12px;
             transition: 0.2s;
+            user-select: none;
         }
         .vendor-card:hover {
             background: #f8fbff;
             border-color: var(--primary-color);
+        }
+        .vendor-card.disabled {
+            opacity: 0.45;
+            pointer-events: none;
+            background: #f1f5f9;
+            cursor: not-allowed;
         }
         .category-header {
             background: #f1f5f9;
@@ -229,6 +238,15 @@
             transition: 0.3s;
         }
         .btn-round:hover { transform: scale(1.1); }
+        .rest-note {
+            font-size: 13px;
+            color: #c0392b;
+            background: #fdf2e9;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-top: 12px;
+            line-height: 1.5;
+        }
     </style>
 </head>
 <body>
@@ -237,7 +255,6 @@
         <h1>道騰 DT 國際 - 餐飲代訂系統</h1>
         <p style="font-weight: 300; opacity: 0.8; margin-top: 5px;">Catering Order System</p>
     </header>
-
     <div class="content-wrapper">
         <!-- Step 1 -->
         <section class="section-box">
@@ -258,7 +275,41 @@
                 </div>
                 <div class="input-group">
                     <label>送達時間</label>
-                    <input type="time" id="deliveryTime" value="11:30">
+                    <select id="deliveryTime">
+                        <option value="11:00">11:00</option>
+                        <option value="11:15">11:15</option>
+                        <option value="11:30">11:30</option>
+                        <option value="11:45" selected>11:45</option>
+                        <option value="12:00">12:00</option>
+                        <option value="12:15">12:15</option>
+                        <option value="12:30">12:30</option>
+                        <option value="12:45">12:45</option>
+                        <option value="13:00">13:00</option>
+                        <option value="13:15">13:15</option>
+                        <option value="13:30">13:30</option>
+                        <option value="13:45">13:45</option>
+                        <option value="14:00">14:00</option>
+                        <option value="14:15">14:15</option>
+                        <option value="14:30">14:30</option>
+                        <option value="14:45">14:45</option>
+                        <option value="15:00">15:00</option>
+                        <option value="15:15">15:15</option>
+                        <option value="15:30">15:30</option>
+                        <option value="15:45">15:45</option>
+                        <option value="16:00">16:00</option>
+                        <option value="16:15">16:15</option>
+                        <option value="16:30">16:30</option>
+                        <option value="16:45">16:45</option>
+                        <option value="17:00">17:00</option>
+                        <option value="17:15">17:15</option>
+                        <option value="17:30">17:30</option>
+                        <option value="17:45">17:45</option>
+                        <option value="18:00">18:00</option>
+                        <option value="18:15">18:15</option>
+                        <option value="18:30">18:30</option>
+                        <option value="18:45">18:45</option>
+                        <option value="19:00">19:00</option>
+                    </select>
                 </div>
                 <div class="input-group">
                     <label>訂購人</label>
@@ -295,6 +346,11 @@
                 <label class="vendor-card"><input type="checkbox" name="vendor" value="F"> <span>廠商F (茶點點心)</span></label>
                 <label class="vendor-card"><input type="checkbox" name="vendor" value="G"> <span>廠商G (沁涼飲品)</span></label>
                 <label class="vendor-card"><input type="checkbox" name="vendor" value="H"> <span style="color: #1a73e8; font-weight:bold;">廠商H (杯裝手搖飲)</span></label>
+            </div>
+            <div class="rest-note">
+                📌 休息日提醒：<br>
+                • 廠商A：週六休息，週日有營業<br>
+                • 廠商B、廠商C：週六、週日不配送
             </div>
         </section>
 
@@ -372,32 +428,48 @@
 
     // ====================== 資料區 ======================
     const vendors = {
-        A: { name: "廠商A - 精緻日式/台式", items: [
-            { name: "糖醋雞柳便當", price: 100 }, { name: "無骨厚片雞排便當", price: 110 },
-            { name: "日式鯖魚便當", price: 100 }, { name: "雞腿便當", price: 110 },
-            { name: "雞排＆豬排雙拼便當", price: 120 }, { name: "排骨便當", price: 110 },
-            { name: "滷排骨便當", price: 100 }
+        A: { name: "廠商A - 精緻台日式", items: [
+            { name: "糖醋雞柳便當", price: 120 },
+            { name: "無骨厚片雞排便當", price: 130 },
+            { name: "日式鯖魚便當", price: 120 },
+            { name: "雞腿便當", price: 130 },
+            { name: "雞排＆豬排雙拼便當", price: 140 },
+            { name: "排骨便當", price: 130 },
+            { name: "滷排骨便當", price: 120 },
+            { name: "香煎鱸魚便當", price: 140 }
         ]},
-        B: { name: "廠商B - 南洋泰式便當", items: [
-            { name: "XO雞腿飯", price: 100 }, { name: "蔥油雞腿飯", price: 100 },
-            { name: "豆乳雞腿飯", price: 100 }, { name: "泰式雞腿飯", price: 100 },
-            { name: "椒麻雞腿飯", price: 100 }, { name: "泰皇雞腿飯", price: 100 },
-            { name: "唐揚雞腿飯", price: 100 }, { name: "素食便當", price: 100 }
+        B: { name: "廠商B - 南洋泰式", items: [
+            { name: "XO雞腿飯", price: 120 },
+            { name: "蔥油雞腿飯", price: 120 },
+            { name: "豆乳雞腿飯", price: 120 },
+            { name: "泰式雞腿飯", price: 120 },
+            { name: "椒麻雞腿飯", price: 120 },
+            { name: "泰皇雞腿飯", price: 120 },
+            { name: "唐揚雞腿飯", price: 120 },
+            { name: "素食便當", price: 110 }
         ]},
-        C: { name: "廠商C - 風味港式便當", items: [
+        C: { name: "廠商C - 風味港式", items: [
             { name: "三寶飯", price: 110 }, { name: "叉燒飯", price: 110 },
             { name: "油雞飯", price: 110 }, { name: "燒鴨飯", price: 110 },
             { name: "鮮魚便當", price: 110 }, { name: "素食便當", price: 110 }
         ]},
         D: { name: "廠商D - 經典日式便當", items: [
-            { name: "日式燒肉便當", price: 120 }, { name: "手作日式豬排便當", price: 120 },
-            { name: "無骨雞腿便當", price: 120 }, { name: "海老咖哩便當", price: 120 },
-            { name: "豬排咖哩便當", price: 120 }
+            { name: "日式燒肉便當", price: 130 },
+            { name: "手作日式豬排便當", price: 130 },
+            { name: "無骨雞腿便當", price: 130 },
+            { name: "海老咖哩便當", price: 130 },
+            { name: "豬排咖哩便當", price: 130 },
+            { name: "牛丼飯盒", price: 140 },
+            { name: "日式炸雞便當", price: 140 },
+            { name: "鯖魚日式便當", price: 200 }
         ]},
         E: { name: "廠商E - 古早台式 (ESG 鐵盒)", items: [
-            { name: "無骨雞排便當", price: 100 }, { name: "滷雞排便當", price: 100 },
-            { name: "古早味排骨便當", price: 100 }, { name: "蜜汁烤雞腿 (20份起)", price: 100 },
-            { name: "日式豬排 (20份起)", price: 100 }, { name: "酥炸肉排 (20份起)", price: 100 },
+            { name: "無骨雞排便當", price: 120 },
+            { name: "滷雞排便當", price: 120 },
+            { name: "古早味排骨便當", price: 120 },
+            { name: "蜜汁烤雞腿 (20份起)", price: 120 },
+            { name: "日式豬排 (20份起)", price: 120 },
+            { name: "酥炸肉排 (20份起)", price: 120 },
             { name: "非一次性餐具", price: 8 }
         ]},
         F: {
@@ -484,34 +556,27 @@
         const cont = $('dynamic-menu-container');
         const sect = $('menu-section');
         if (!cont || !sect) return;
-
         cont.innerHTML = '';
         if (selectedIds.length === 0) {
             sect.style.display = 'none';
             return;
         }
         sect.style.display = 'block';
-
         const fragment = document.createDocumentFragment();
-
         selectedIds.forEach(function (id) {
             const v = vendors[id];
             if (!v) return;
-
             const wrapper = document.createElement('div');
             wrapper.innerHTML = '<h3 style="margin:25px 0 10px; color:#2c3e50; border-left:5px solid #1a73e8; padding-left:12px;">📍 ' + v.name + '</h3>';
-
             if (v.note) {
                 wrapper.innerHTML += '<div style="font-size:13px; color:#d35400; background:#fdf2e9; padding:10px; border-radius:6px; margin-bottom:15px; font-weight:bold;">' + v.note + '</div>';
             }
-
             if (id === 'F' || id === 'H') {
                 Object.keys(v.categories).forEach(function (cat) {
                     const header = document.createElement('div');
                     header.className = 'category-header';
                     header.textContent = cat;
                     wrapper.appendChild(header);
-
                     v.categories[cat].forEach(function (item) {
                         wrapper.appendChild(createItemEl(id, v.name, item.n, item.p));
                     });
@@ -523,8 +588,63 @@
             }
             fragment.appendChild(wrapper);
         });
-
         cont.appendChild(fragment);
+    }
+
+    // 根據日期動態禁用休息中的廠商
+    function updateVendorAvailability() {
+        const dateEl = $('eventDate');
+        if (!dateEl) return;
+
+        const dateVal = dateEl.value;
+        const cards = document.querySelectorAll('.vendor-card');
+
+        if (!dateVal) {
+            cards.forEach(function (card) {
+                card.classList.remove('disabled');
+                const cb = card.querySelector('input[type="checkbox"]');
+                if (cb) {
+                    cb.disabled = false;
+                    card.title = '';
+                }
+            });
+            return;
+        }
+
+        const parts = dateVal.split('-').map(Number);
+        const eventDate = new Date(parts[0], parts[1] - 1, parts[2]);
+        const dayOfWeek = eventDate.getDay(); // 0=日, 6=六
+        const isSat = dayOfWeek === 6;
+        const isSun = dayOfWeek === 0;
+
+        cards.forEach(function (card) {
+            const cb = card.querySelector('input[type="checkbox"]');
+            if (!cb) return;
+            const id = cb.value;
+            let disable = false;
+            let tip = '';
+
+            if (id === 'A') {
+                disable = isSat;
+                tip = '廠商A 週六休息';
+            } else if (id === 'B' || id === 'C') {
+                disable = isSat || isSun;
+                tip = '廠商' + id + ' 週六、週日不配送';
+            }
+
+            cb.disabled = disable;
+            if (disable) {
+                card.classList.add('disabled');
+                card.title = tip;
+                if (cb.checked) {
+                    cb.checked = false;
+                    cb.dispatchEvent(new Event('change'));
+                }
+            } else {
+                card.classList.remove('disabled');
+                card.title = '';
+            }
+        });
     }
 
     // ====================== 核心邏輯 ======================
@@ -563,9 +683,25 @@
                 return;
             }
 
+            // 解析日期（本地時區）
+            const parts = info.date.split('-').map(Number);
+            const eventDate = new Date(parts[0], parts[1] - 1, parts[2]);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            eventDate.setHours(0, 0, 0, 0);
+
+            const diffDays = Math.ceil((eventDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+            const dayOfWeek = eventDate.getDay(); // 0=日, 6=六
+
+            if (diffDays < 0) {
+                alert('⚠️ 活動日期無效，不能選擇過去的時間！');
+                return;
+            }
+
             const items = [];
             let subtotal = 0;
             let vendorHQty = 0;
+            const usedVendorIds = new Set();
 
             // 特選咖啡
             const coffeeEl = $('specialCoffeeQty');
@@ -576,14 +712,14 @@
                 items.push({ v: '道騰特選', n: '特選熱咖啡 (6L)', p: 700, q: coffeeQty, t: cost });
             }
 
-            // 一般品項
-            // 只掃菜單品項；特選咖啡雖同為 .qty-input，但上方已單獨計算，需排除以免產生空白列
-            const qtyInputs = document.querySelectorAll('.qty-input[data-price]');
-            qtyInputs.forEach(function (input) {
+            // 一般品項（排除特選咖啡）
+            document.querySelectorAll('.qty-input').forEach(function (input) {
+                const vId = input.getAttribute('data-vendor-id');
+                if (!vId) return;
+
                 const q = parseInt(input.value, 10) || 0;
                 if (q > 0) {
                     const p = parseInt(input.getAttribute('data-price'), 10) || 0;
-                    const vId = input.getAttribute('data-vendor-id') || '';
                     const t = p * q;
                     subtotal += t;
                     items.push({
@@ -593,6 +729,7 @@
                         q: q,
                         t: t
                     });
+                    usedVendorIds.add(vId);
                     if (vId === 'H') vendorHQty += q;
                 }
             });
@@ -602,27 +739,35 @@
                 return;
             }
 
-            // 廠商 H 規則
+            // ========== 廠商 A / B / C 休息日規則 ==========
+            if (dayOfWeek === 6) { // 週六
+                if (usedVendorIds.has('A') || usedVendorIds.has('B') || usedVendorIds.has('C')) {
+                    let msg = '🚫 訂購失敗（週六休息）：\n\n';
+                    if (usedVendorIds.has('A')) msg += '• 廠商A 週六休息\n';
+                    if (usedVendorIds.has('B')) msg += '• 廠商B 週六、週日不配送\n';
+                    if (usedVendorIds.has('C')) msg += '• 廠商C 週六、週日不配送\n';
+                    msg += '\n請更換日期或選擇其他廠商。';
+                    alert(msg);
+                    return;
+                }
+            } else if (dayOfWeek === 0) { // 週日
+                if (usedVendorIds.has('B') || usedVendorIds.has('C')) {
+                    let msg = '🚫 訂購失敗（週日不配送）：\n\n';
+                    if (usedVendorIds.has('B')) msg += '• 廠商B 週六、週日不配送\n';
+                    if (usedVendorIds.has('C')) msg += '• 廠商C 週六、週日不配送\n';
+                    msg += '\n（廠商A 週日有營業）\n請更換廠商或日期。';
+                    alert(msg);
+                    return;
+                }
+            }
+
+            // ========== 廠商 H 規則 ==========
             if (vendorHQty > 0) {
                 if (vendorHQty < 15) {
                     alert('⚠️ 廠商H (杯裝手搖飲) 最低訂購量需達 15 杯！\n目前您僅選擇了 ' + vendorHQty + ' 杯，請調整數量。');
                     return;
                 }
-
-                const eventDate = new Date(info.date);
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-                eventDate.setHours(0, 0, 0, 0);
-
-                const diffDays = Math.ceil((eventDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-                const dayOfWeek = eventDate.getDay(); // 0=日, 1=一 ...
-
-                if (diffDays < 0) {
-                    alert('⚠️ 活動日期無效，不能選擇過去的時間！');
-                    return;
-                }
-
-                if (dayOfWeek === 1 || dayOfWeek === 2) {
+                if (dayOfWeek === 1 || dayOfWeek === 2) { // 週一、週二
                     if (diffDays < 7) {
                         alert('🚫 廠商H 訂購失敗：\n若送達日為週一或週二，需提前至少 7 天訂購！\n您選擇的日期距離今天僅剩 ' + diffDays + ' 天。');
                         return;
@@ -645,7 +790,6 @@
             const invoiceHtml = info.isTax
                 ? '<div style="grid-column: span 2; padding: 10px; background: #fff; border: 1px solid #ddd; border-radius: 6px; margin-top: 5px;"><strong>發票資訊：</strong> ' + info.company + ' (' + info.taxId + ')</div>'
                 : '';
-
             const pdfInfo = $('pdf-info');
             if (pdfInfo) {
                 pdfInfo.innerHTML =
@@ -669,7 +813,6 @@
             const taxEl = $('pdf-tax');
             const totalEl = $('pdf-total');
             const taxRow = $('pdf-tax-row');
-
             if (subtotalEl) subtotalEl.textContent = '$' + subtotal.toLocaleString();
             if (serviceEl) serviceEl.textContent = '$' + serviceFee.toLocaleString();
             if (taxEl) taxEl.textContent = '$' + taxFee.toLocaleString();
@@ -685,7 +828,6 @@
             if (floatingBtns) floatingBtns.style.display = 'flex';
 
             lastOrder = { info: info, items: items, grandTotal: grandTotal };
-
         } catch (err) {
             console.error('generateOrder error:', err);
             alert('產生訂單時發生錯誤，請重新整理頁面再試一次。');
@@ -695,15 +837,12 @@
     function downloadPDF() {
         const el = $('pdf-content');
         if (!el) return;
-
         if (typeof html2pdf === 'undefined') {
             alert('PDF 功能載入中，請稍後再試');
             return;
         }
-
         const nameEl = $('contactName');
         const fileName = '道騰訂購單_' + (nameEl && nameEl.value ? nameEl.value : '未命名') + '.pdf';
-
         const opt = {
             margin: 10,
             filename: fileName,
@@ -711,7 +850,6 @@
             html2canvas: { scale: 2 },
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
         };
-
         html2pdf().from(el).set(opt).save();
     }
 
@@ -720,7 +858,6 @@
             alert('請先產生訂單明細');
             return;
         }
-
         let txt = '🍱 道騰餐飲訂購明細\n';
         txt += '日期：' + lastOrder.info.date + ' (' + lastOrder.info.floor + ')\n';
         txt += '訂購人：' + lastOrder.info.name + '\n';
@@ -728,14 +865,11 @@
             txt += '發票：' + lastOrder.info.company + ' (' + lastOrder.info.taxId + ')\n';
         }
         txt += '\n';
-
         lastOrder.items.forEach(function (item) {
             txt += '• ' + item.n + ' x ' + item.q + '\n';
         });
-
         txt += '\n💰 總計金額：$' + lastOrder.grandTotal.toLocaleString() + '\n';
         txt += '----------------\n請秘書協助訂購，謝謝！';
-
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(txt).then(function () {
                 alert('明細已複製到剪貼簿！');
@@ -773,18 +907,22 @@
             });
         });
 
+        // 日期變更 → 即時更新可用廠商
+        const dateInput = $('eventDate');
+        if (dateInput) {
+            dateInput.addEventListener('change', updateVendorAvailability);
+            dateInput.addEventListener('input', updateVendorAvailability);
+        }
+
         // 按鈕事件
         const btnGenerate = $('btnGenerate');
         if (btnGenerate) btnGenerate.addEventListener('click', generateOrder);
-
         const btnDownload = $('btnDownload');
         if (btnDownload) btnDownload.addEventListener('click', downloadPDF);
-
         const btnCopy = $('btnCopy');
         if (btnCopy) btnCopy.addEventListener('click', copyToClipboard);
     }
 
-    // 確保 DOM 完成後才初始化
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
     } else {
